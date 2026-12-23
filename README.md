@@ -65,6 +65,21 @@ Instead of a loud marketplace or a feed chasing trends, the site is staged like 
 
 ---
 
+## Features
+
+| Feature | What It Includes |
+| :--- | :--- |
+| **14 Curated Exhibits** | Each exhibit features its own optimized local `WebP` miniature diorama (`1200×800`), catalog number, story, creator credit, and plain-language *“The idea”* statement. |
+| **91 Remix Editions** | Pre-written catalog in [`remixes.js`](remixes.js) for every unique pair (`14 × 13 ÷ 2 = 91`), rendered as dual-frame **museum diptychs** that can be added straight to the main gallery. |
+| **Detail Modal & Navigation** | Accessible `<dialog>` with crisp inline SVG controls, `←` / `→` button & keyboard navigation, one-click link copy, and shareable `?exhibit=<id>` deep links. |
+| **My Idea Shelf** | Personal browser-local shelf with framed `4:3` thumbnails, quick open/remove, **Clear shelf**, a **Remix 2 from shelf** shortcut, and **Export / Import JSON** backup. |
+| **Offer an Idea** | Local exhibit submission form with optional **drag-and-drop image upload** (auto-compressed client-side to WebP/JPEG to fit cleanly in `localStorage`). |
+| **Search, Filter & Sort** | Instant filtering across 4 wings (*Tiny worlds*, *Soft systems*, *Odd utilities*, *Future myths*), full-text search, and sorting by featured, price, or newest. |
+| **Custom Brand & Preview** | Open-frame + ultramarine spark vector logo (`logo.svg`, `icon.svg`, `icon.png`) and a `1200×630` social share card (`share-card.png`) with full `og:image` / `twitter:image` URLs. |
+| **Zero Dependencies** | Pure HTML, inline CSS, and vanilla JS — no build step, no backend, no tracking, mobile-friendly, and honors `prefers-reduced-motion`. |
+
+---
+
 ## Screenshots
 
 ### Hero & Opening Collection
