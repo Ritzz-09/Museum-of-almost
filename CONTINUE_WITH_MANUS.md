@@ -1,0 +1,7 @@
+# Continue this site in another Manus account
+
+If you need to continue after this account runs out of credits, download the `museum-of-almost-transfer.zip` export and upload it in a new task under the other Manus account. Ask Manus to import the supplied static website into a new editable WebDev project, preserve the current design and local-only behavior, and continue from `requirements.md`, `architecture.md`, and `research-notes.md`.
+
+The current gallery has 14 seeded concepts: eight original ideas, three museum reimaginings and three additional museum-created concepts informed by public sources, plus 91 pre-written remix editions (every unique pair of the 14 seeded concepts) in `remixes.js`. Every exhibit has its own local WebP artwork under `assets/images/` (15 files total: 1 hero + 14 exhibits, all `2496×1664`), and remixes display as dual-frame museum diptychs that visitors can add to the local gallery. The source references for the public-source concepts are linked in their expanded views and recorded in `research-notes.md`. The new ideas are seeded once into each visitor's browser-local shelf without replacing existing collected items.
+
+The export contains the complete self-contained static website source and all local artwork—no external Manus storage URLs remain. It does not include original Manus project identity, Version History, published URL, or data saved in a visitor’s browser. No backend or database is required for this build.

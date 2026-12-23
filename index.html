@@ -1,0 +1,1267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f0e8">
+  <title>The Museum of Almost — Ideas with Afterlives</title>
+  <meta name="description" content="A tiny museum for ideas with afterlives. Explore imaginative exhibits, read their stories, remix two sparks, and leave an almost of your own.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Museum of Almost">
+  <meta property="og:title" content="The Museum of Almost — Ideas with Afterlives">
+  <meta property="og:description" content="A tiny museum for ideas with afterlives. Explore imaginative exhibits, read their stories, remix two sparks, and leave an almost of your own.">
+  <meta property="og:image" content="https://museum-of-almost-gallery.embarko.app/share-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="An illustrated doorway into a garden, from The Museum of Almost">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Museum of Almost — Ideas with Afterlives">
+  <meta name="twitter:description" content="A tiny museum for ideas with afterlives. Explore imaginative exhibits, read their stories, remix two sparks, and leave an almost of your own.">
+  <meta name="twitter:image" content="https://museum-of-almost-gallery.embarko.app/share-card.png">
+  <meta name="twitter:image:alt" content="An illustrated doorway into a garden, from The Museum of Almost">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/icon.svg">
+  <style>
+    :root {
+      --paper: #f3f0e8;
+      --paper-2: #eae6dc;
+      --ink: #191a19;
+      --ink-soft: #55564f;
+      --muted: #85847a;
+      --rule: #d7d2c6;
+      --white: #fffdf8;
+      --blue: #5066f5;
+      --blue-dark: #3449cf;
+      --coral: #e87959;
+      --serif: "Iowan Old Style", "Baskerville", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: Inter, "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      --max: 1440px;
+      --pad: clamp(20px, 5.6vw, 84px);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+    ::selection { background: #cbd2ff; color: var(--ink); }
+    .skip-link { position: fixed; top: 10px; left: 10px; z-index: 99; transform: translateY(-150%); padding: 12px 16px; background: var(--ink); color: white; }
+    .skip-link:focus { transform: none; }
+    .shell { width: min(100%, var(--max)); margin: 0 auto; padding-inline: var(--pad); }
+    .eyebrow, .catalog, .micro, .section-index, .pill-label { font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow { color: var(--blue-dark); }
+    .site-header { position: sticky; z-index: 20; top: 0; background: rgba(243,240,232,.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(25,26,25,.12); }
+    .header-inner { max-width: var(--max); height: 76px; margin: auto; padding-inline: var(--pad); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; min-width: max-content; }
+    .brand-mark { display: inline-grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; }
+    .brand-mark svg { display: block; width: 100%; height: 100%; }
+    .brand-mark .logo-frame { stroke: var(--ink); }
+    .brand-mark .logo-inner { stroke: var(--ink); opacity: .28; }
+    .brand-mark .logo-spark { fill: var(--blue); }
+    .brand-mark .logo-dot { fill: var(--coral); }
+    .brand:hover .brand-mark .logo-spark { transform-origin: 30.5px 9.5px; transform: rotate(22deg) scale(1.06); transition: transform .28s ease; }
+    .brand-mark .logo-spark { transition: transform .28s ease; }
+    .brand-name { font: 600 16px/1 var(--serif); letter-spacing: -.025em; }
+    .brand-name span { font-style: italic; }
+    .main-nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 42px); }
+    .main-nav a { font-size: 11px; font-weight: 650; letter-spacing: .015em; transition: color .2s; }
+    .main-nav a:hover { color: var(--blue-dark); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .shelf-button, .menu-button { border: 1px solid var(--ink); background: transparent; cursor: pointer; }
+    .shelf-button { border-radius: 999px; padding: 10px 15px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; transition: background .2s, color .2s; }
+    .shelf-button:hover { background: var(--ink); color: var(--paper); }
+    .shelf-count { display: inline-grid; min-width: 19px; height: 19px; margin-left: 7px; place-items: center; border-radius: 50%; background: var(--blue); color: white; font-size: 9px; }
+    .menu-button { display: none; width: 40px; height: 40px; border-radius: 50%; }
+    .menu-button span { display: block; width: 16px; height: 1px; margin: 4px auto; background: var(--ink); }
+
+    .hero { position: relative; padding-top: clamp(52px, 8vw, 116px); padding-bottom: clamp(72px, 11vw, 154px); overflow: hidden; }
+    .hero::after { content: ""; position: absolute; z-index: -1; top: 9%; right: -20%; width: 58vw; height: 58vw; max-width: 840px; max-height: 840px; border: 1px solid rgba(80,102,245,.13); border-radius: 50%; box-shadow: 0 0 0 42px rgba(80,102,245,.025), 0 0 0 84px rgba(80,102,245,.02); }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1.04fr; align-items: center; gap: clamp(36px, 6vw, 92px); }
+    .hero-copy { position: relative; z-index: 1; max-width: 610px; }
+    .hero-kicker { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
+    .hero-kicker .line { width: 30px; height: 1px; background: var(--blue); }
+    .hero h1 { margin: 0; font: 400 clamp(58px, 7.6vw, 110px)/.91 var(--serif); letter-spacing: -.072em; }
+    .hero h1 em { color: var(--blue); font-weight: 400; }
+    .hero-copy p { max-width: 400px; margin: 29px 0 0; color: var(--ink-soft); font-size: clamp(14px, 1.2vw, 16px); line-height: 1.75; }
+    .hero-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 22px; margin-top: 32px; }
+    .button-primary { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 20px; padding: 0 19px; border: 0; background: var(--blue); color: white; cursor: pointer; font-size: 11px; font-weight: 700; letter-spacing: .02em; transition: background .2s, transform .2s; }
+    .button-primary:hover { background: var(--blue-dark); transform: translateY(-2px); }
+    .button-primary .arrow { font-size: 16px; font-weight: 400; }
+    .text-link { display: inline-flex; align-items: center; gap: 8px; padding-bottom: 5px; border-bottom: 1px solid var(--ink); font-size: 11px; font-weight: 650; }
+    .text-link:hover { color: var(--blue-dark); border-color: var(--blue); }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 46px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .hero-note::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 4px rgba(232,121,89,.12); }
+    .hero-visual { position: relative; max-width: 680px; justify-self: end; width: 100%; }
+    .hero-art-frame { position: relative; padding: 13px; background: var(--white); box-shadow: 0 22px 70px rgba(41,40,35,.09); transform: rotate(1.2deg); }
+    .hero-art-frame::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(25,26,25,.14); pointer-events: none; z-index: 2; }
+    .hero-art { display: block; width: 100%; aspect-ratio: 1.36; background: #d7d0bf; }
+    .art-tag { position: absolute; left: -26px; bottom: -28px; z-index: 3; display: grid; width: 108px; height: 108px; place-content: center; border-radius: 50%; background: var(--coral); color: #221e1b; text-align: center; transform: rotate(-11deg); box-shadow: 0 8px 26px rgba(232,121,89,.27); }
+    .art-tag strong { font: 400 24px/.95 var(--serif); }
+    .art-tag span { margin-top: 7px; font-size: 8px; font-weight: 800; line-height: 1.3; letter-spacing: .1em; text-transform: uppercase; }
+    .hero-caption { display: flex; justify-content: space-between; gap: 15px; padding-top: 22px; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .hero-caption span:last-child { color: var(--muted); }
+    .orbit-dot { position: absolute; right: -25px; top: 10%; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 9px rgba(80,102,245,.08); }
+
+    .ticker { overflow: hidden; padding: 17px 0; background: var(--ink); color: var(--paper); }
+    .ticker-track { display: flex; width: max-content; align-items: center; gap: 30px; animation: drift 34s linear infinite; }
+    .ticker-track span { white-space: nowrap; font: italic 18px var(--serif); }
+    .ticker-track b { color: #f08a6e; font: 11px var(--sans); }
+    @keyframes drift { to { transform: translateX(-50%); } }
+
+    .section { padding-block: clamp(72px, 10vw, 140px); }
+    .section-topline { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--ink); }
+    .section-index { color: var(--muted); }
+    .section-topline .micro { color: var(--muted); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin: 25px 0 34px; }
+    .section-heading h2 { max-width: 760px; margin: 0; font: 400 clamp(42px, 5.6vw, 78px)/.98 var(--serif); letter-spacing: -.055em; }
+    .section-heading h2 em { color: var(--blue); }
+    .heading-aside { max-width: 235px; margin: 0 0 5px; color: var(--ink-soft); font-size: 12px; line-height: 1.65; }
+    .controls { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 33px 0 31px; }
+    .filter-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .filter-button { padding: 9px 13px; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--ink-soft); cursor: pointer; font-size: 10px; font-weight: 650; transition: .18s ease; }
+    .filter-button:hover { border-color: var(--ink); color: var(--ink); }
+    .filter-button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: white; }
+    .control-tools { display: flex; align-items: center; gap: 12px; }
+    .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .search-box { display: flex; width: min(230px, 23vw); min-width: 150px; height: 37px; align-items: center; gap: 8px; padding: 0 10px; border-bottom: 1px solid var(--ink); }
+    .search-box svg { flex: 0 0 auto; width: 14px; height: 14px; }
+    .search-box input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 11px; }
+    .search-box input::placeholder { color: var(--muted); }
+    .sort-select { min-height: 36px; max-width: 135px; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; background: transparent; color: var(--ink); font-size: 10px; }
+    .gallery-note { margin: -12px 0 27px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .work-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; column-gap: clamp(15px, 2.2vw, 32px); row-gap: clamp(34px, 5vw, 66px); }
+    .work-card { min-width: 0; grid-column: span 4; }
+    .work-card:nth-child(5n + 1) { grid-column: span 7; }
+    .work-card:nth-child(5n + 2) { grid-column: span 5; margin-top: clamp(20px, 4vw, 62px); }
+    .work-card:nth-child(5n + 3) { grid-column: span 4; }
+    .work-card:nth-child(5n + 4) { grid-column: span 4; margin-top: 32px; }
+    .work-card:nth-child(5n + 5) { grid-column: span 4; margin-top: -12px; }
+    .work-art-button { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: 0; background: var(--paper-2); cursor: pointer; text-align: left; }
+    .work-art-button::after { content: "OPEN EXHIBIT ↗"; position: absolute; right: 12px; bottom: 12px; padding: 8px 10px; background: var(--paper); color: var(--ink); font-size: 8px; font-weight: 800; letter-spacing: .1em; opacity: 0; transform: translateY(5px); transition: .22s ease; }
+    .work-art-button:hover::after, .work-art-button:focus-visible::after { opacity: 1; transform: none; }
+    .work-art-button svg { display: block; width: 100%; aspect-ratio: 1.34; transition: transform .55s cubic-bezier(.2,.75,.25,1); }
+    .work-art-button:hover svg { transform: scale(1.025); }
+    .work-card:nth-child(5n + 2) .work-art-button svg, .work-card:nth-child(5n + 5) .work-art-button svg { aspect-ratio: 1.03; }
+    .work-meta-top { display: flex; justify-content: space-between; gap: 10px; margin-top: 15px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .105em; text-transform: uppercase; }
+    .work-title { display: block; max-width: 590px; margin: 8px 0 7px; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; font: 400 clamp(23px, 2.6vw, 35px)/1.05 var(--serif); letter-spacing: -.03em; }
+    .work-title:hover { color: var(--blue-dark); }
+    .work-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--ink-soft); font-size: 10px; }
+    .work-bottom .creator { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .price-tag { flex: 0 0 auto; color: var(--ink); font-size: 10px; font-weight: 700; }
+    .work-summary { max-width: 475px; margin: 9px 0 0; color: var(--ink-soft); font: 14px/1.6 var(--serif); }
+    .work-idea { margin: 10px 0 0; padding: 9px 0 0; border-top: 1px solid var(--rule); color: var(--ink); font: 13px/1.55 var(--serif); }
+    .work-idea strong { color: var(--blue-dark); font: 800 8px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+    .empty-state { grid-column: 1/-1; padding: 70px 24px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); text-align: center; }
+    .empty-state h3 { margin: 0 0 8px; font: 34px var(--serif); }
+    .empty-state p { color: var(--ink-soft); font-size: 13px; }
+
+    .remix { position: relative; overflow: hidden; background: #22241f; color: var(--paper); }
+    .remix::before { content: "✳"; position: absolute; top: -125px; right: -12px; color: rgba(255,255,255,.055); font: 360px/.9 var(--serif); transform: rotate(17deg); pointer-events: none; }
+    .remix .shell { position: relative; z-index: 1; }
+    .remix .section-topline { border-color: rgba(243,240,232,.4); }
+    .remix .section-index, .remix .section-topline .micro { color: #aaa99d; }
+    .remix-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(35px, 7vw, 100px); align-items: start; padding-top: clamp(42px, 6vw, 84px); }
+    .remix h2 { max-width: 570px; margin: 0; font: 400 clamp(50px, 6.8vw, 92px)/.91 var(--serif); letter-spacing: -.06em; }
+    .remix h2 em { color: #f09474; }
+    .remix-intro { max-width: 420px; margin: 23px 0 0; color: #c3c2b8; font-size: 13px; line-height: 1.75; }
+    .remix-machine { padding-top: 10px; }
+    .ingredient-row { display: grid; grid-template-columns: 1fr 34px 1fr; align-items: end; gap: 12px; }
+    .ingredient label { display: block; margin-bottom: 10px; color: #aaa99d; font-size: 9px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .ingredient select { width: 100%; height: 45px; padding: 0 12px; border: 1px solid rgba(243,240,232,.32); border-radius: 0; appearance: none; background: rgba(255,255,255,.04); color: var(--paper); font: 14px var(--serif); }
+    .ingredient select option { color: var(--ink); background: var(--paper); }
+    .plus-sign { display: grid; width: 34px; height: 45px; place-items: center; color: #f09474; font: 23px var(--serif); }
+    .remix-submit { margin-top: 17px; border: 1px solid #f09474; background: #f09474; color: #201e1c; }
+    .remix-submit:hover { border-color: #ffaf94; background: #ffaf94; }
+    .remix-result { margin-top: 27px; padding: 24px; border: 1px solid rgba(243,240,232,.26); background: rgba(243,240,232,.05); animation: appear .3s ease both; }
+    .remix-result[hidden] { display: none; }
+    .result-label { color: #f09474; font-size: 9px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .result-prompt { margin: 13px 0 0; font: 400 clamp(22px, 2.5vw, 34px)/1.22 var(--serif); }
+    .result-credit { margin: 16px 0 0; color: #aaa99d; font-size: 10px; line-height: 1.6; }
+    .remix-preview-card { display: grid; grid-template-columns: minmax(140px, 210px) minmax(0, 1fr); gap: 18px; align-items: center; margin-top: 18px; padding: 14px; border: 1px solid rgba(243,240,232,.2); background: rgba(255,253,248,.05); }
+    .remix-preview-art { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid rgba(243,240,232,.22); }
+    .remix-preview-meta { min-width: 0; }
+    .remix-preview-meta h3 { margin: 6px 0 8px; font: 400 clamp(21px, 2.2vw, 27px)/1.12 var(--serif); color: var(--paper); }
+    .remix-preview-meta p { margin: 0; color: #d5d3c9; font-size: 12px; line-height: 1.55; }
+    .remix-preview-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+    .remix-add-btn { padding: 11px 16px; border: 1px solid var(--paper); background: var(--blue); color: #fff; cursor: pointer; font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; transition: background .2s, transform .2s; }
+    .remix-add-btn:hover { background: var(--blue-dark); }
+    .remix-add-btn[data-added="true"] { background: #2f6b4f; border-color: #2f6b4f; }
+    .diptych-art { position: relative; display: grid; width: 100%; height: 100%; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--paper); overflow: hidden; }
+    .diptych-art img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; }
+    .diptych-seam { position: absolute; top: 50%; left: 50%; display: grid; width: 24px; height: 24px; place-items: center; border-radius: 50%; border: 1.5px solid var(--paper); background: var(--blue); color: #fff; font-size: 11px; line-height: 1; transform: translate(-50%, -50%); box-shadow: 0 3px 10px rgba(0,0,0,.22); pointer-events: none; }
+    .shelf-thumb .diptych-seam { width: 16px; height: 16px; font-size: 8px; }
+    .detail-art .diptych-art { aspect-ratio: 1.5; }
+    .dialog-head-actions { display: flex; align-items: center; gap: 6px; }
+    .dialog-nav-btn, .dialog-close { display: inline-grid; width: 34px; height: 34px; padding: 0; place-items: center; border: 1px solid rgba(25,26,25,.16); border-radius: 50%; background: rgba(255,253,248,.65); color: var(--ink); cursor: pointer; transition: border-color .18s ease, background .18s ease, color .18s ease, transform .18s ease; }
+    .dialog-nav-btn svg, .dialog-close svg { display: block; width: 14px; height: 14px; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .dialog-nav-btn:hover:not(:disabled), .dialog-close:hover { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+    .dialog-nav-btn:active:not(:disabled), .dialog-close:active { transform: scale(.94); }
+    .dialog-nav-btn:focus-visible, .dialog-close:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .dialog-nav-btn:disabled { opacity: .3; cursor: not-allowed; }
+    .dialog-nav-btn[data-copied="true"] { border-color: #2f6b4f; background: #2f6b4f; color: #fff; }
+    .dialog-divider { width: 1px; height: 18px; margin: 0 3px; background: var(--rule); }
+    .detail-delete-btn { padding: 8px 12px; border: 1px solid rgba(180,60,47,.4); background: transparent; color: #9b3328; cursor: pointer; font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .detail-delete-btn:hover { background: #9b3328; border-color: #9b3328; color: #fff; }
+    .shelf-remix-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; padding: 12px 14px; border: 1px solid rgba(80,102,245,.28); background: rgba(80,102,245,.07); font-size: 11px; color: var(--ink-soft); }
+    .shelf-remix-btn { padding: 8px 12px; border: 0; background: var(--blue); color: #fff; cursor: pointer; font-size: 9px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    .shelf-remix-btn:hover { background: var(--blue-dark); }
+    @media (max-width: 680px) { .remix-preview-card { grid-template-columns: 1fr; } }
+    @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    .manifesto { display: grid; grid-template-columns: 1fr 1.1fr; gap: 42px; padding-block: clamp(80px, 11vw, 148px); border-bottom: 1px solid var(--rule); }
+    .manifesto-mark { display: flex; flex-direction: column; justify-content: space-between; min-height: 255px; }
+    .manifesto-mark .big-mark { color: var(--blue); font: 160px/.72 var(--serif); }
+    .manifesto-mark .catalog { color: var(--muted); }
+    .manifesto-copy h2 { max-width: 610px; margin: 0; font: 400 clamp(38px, 4.5vw, 65px)/1.01 var(--serif); letter-spacing: -.05em; }
+    .manifesto-copy h2 em { color: var(--blue); }
+    .manifesto-copy p { max-width: 495px; margin: 23px 0 0; color: var(--ink-soft); font-size: 13px; line-height: 1.8; }
+    .manifesto-copy .legal-note { padding-left: 14px; border-left: 2px solid var(--coral); font-size: 11px; }
+
+    .offer { padding-block: clamp(72px, 9vw, 120px); }
+    .offer-card { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 30px; padding: clamp(30px, 5vw, 62px); background: #dfe2f7; }
+    .offer-card h2 { max-width: 720px; margin: 14px 0 0; font: 400 clamp(42px, 6.2vw, 82px)/.95 var(--serif); letter-spacing: -.055em; }
+    .offer-card p { max-width: 460px; margin: 17px 0 0; color: #515362; font-size: 12px; line-height: 1.7; }
+    .offer-card .button-primary { white-space: nowrap; }
+    .offer-disclaimer { margin: 13px 0 0; color: #696b78; font-size: 9px; line-height: 1.55; }
+
+    .footer { padding-block: 26px 32px; background: var(--ink); color: var(--paper); }
+    .footer-top { display: flex; justify-content: space-between; gap: 24px; align-items: center; padding-bottom: 21px; border-bottom: 1px solid rgba(243,240,232,.2); }
+    .footer .brand-mark .logo-frame { stroke: var(--paper); }
+    .footer .brand-mark .logo-inner { stroke: var(--paper); opacity: .32; }
+    .footer .brand-mark .logo-spark { fill: #8192ff; }
+    .footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .footer-links a { color: #c7c5bb; font-size: 10px; }
+    .footer-links a:hover { color: white; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 16px; color: #aaa99d; font-size: 9px; line-height: 1.6; }
+    .footer-bottom p { margin: 0; }
+    .footer-bottom p:last-child { text-align: right; }
+
+    dialog { width: min(780px, calc(100% - 28px)); max-height: min(90vh, 900px); padding: 0; overflow: auto; border: 1px solid rgba(25,26,25,.18); background: var(--paper); color: var(--ink); box-shadow: 0 28px 90px rgba(0,0,0,.25); }
+    dialog::backdrop { background: rgba(15,16,15,.62); backdrop-filter: blur(4px); }
+    .dialog-head { position: sticky; z-index: 2; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 14px 18px; border-bottom: 1px solid var(--rule); background: rgba(243,240,232,.96); backdrop-filter: blur(10px); }
+    .dialog-head .micro { color: var(--muted); }
+    .dialog-close { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--rule); border-radius: 50%; background: transparent; cursor: pointer; font-size: 19px; }
+    .dialog-close:hover { border-color: var(--ink); }
+    .detail-content { padding: clamp(18px, 4vw, 35px); }
+    .detail-art { width: 100%; margin-bottom: 22px; background: var(--paper-2); }
+    .detail-art svg { display: block; width: 100%; aspect-ratio: 1.5; }
+    .detail-topline { display: flex; justify-content: space-between; gap: 15px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .detail-content h2 { max-width: 660px; margin: 13px 0 9px; font: 400 clamp(35px, 5.4vw, 58px)/.98 var(--serif); letter-spacing: -.05em; }
+    .detail-byline { color: var(--ink-soft); font-size: 11px; }
+    .detail-story { max-width: 610px; margin: 22px 0; color: #44453f; font: 18px/1.65 var(--serif); }
+    .detail-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; padding-top: 19px; border-top: 1px solid var(--rule); }
+    .detail-price { font: 25px var(--serif); }
+    .detail-price small { display: block; margin-top: 5px; color: var(--muted); font: 9px var(--sans); letter-spacing: .05em; }
+    .collect-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .collect-note { max-width: 220px; color: var(--muted); font-size: 9px; line-height: 1.5; }
+    .detail-colophon { margin-top: 20px; color: var(--muted); font-size: 9px; line-height: 1.7; }
+    .detail-idea { margin: 18px 0 0; padding: 17px; border-left: 3px solid var(--blue); background: rgba(80,102,245,.08); color: var(--ink); font: 17px/1.55 var(--serif); }
+    .detail-idea strong { display: block; margin-bottom: 5px; color: var(--blue-dark); font: 800 9px/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+    .form-wrap { padding: clamp(22px, 5vw, 40px); }
+    .form-wrap h2 { margin: 0; font: 400 clamp(34px, 5vw, 54px)/.98 var(--serif); letter-spacing: -.05em; }
+    .form-intro { max-width: 540px; margin: 14px 0 25px; color: var(--ink-soft); font-size: 12px; line-height: 1.7; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px 16px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1/-1; }
+    .field label { color: var(--ink-soft); font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 0; background: var(--white); color: var(--ink); font-size: 12px; }
+    .field textarea { min-height: 110px; resize: vertical; line-height: 1.6; }
+    .field-help { color: var(--muted); font-size: 9px; line-height: 1.55; }
+    .form-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; margin-top: 22px; }
+    .form-actions small { max-width: 310px; color: var(--muted); font-size: 9px; line-height: 1.6; }
+    .visual-upload { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 12px; border: 1px dashed var(--rule); background: rgba(255,253,248,.6); transition: border-color .2s, background .2s; }
+    .visual-upload.drag-over { border-color: var(--blue); background: rgba(80,102,245,.08); }
+    .visual-upload input[type="file"] { width: auto; min-height: 0; padding: 0; border: 0; background: transparent; font-size: 11px; }
+    .visual-preview { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 6px; }
+    .visual-preview[hidden] { display: none; }
+    .visual-preview img { width: 96px; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid rgba(25,26,25,.14); }
+    .visual-clear-btn { padding: 6px 10px; border: 1px solid var(--rule); background: transparent; color: var(--ink-soft); cursor: pointer; font-size: 9px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .visual-clear-btn:hover { border-color: #9b3328; color: #9b3328; }
+    .shelf-wrap { padding: 26px 28px 30px; }
+    .shelf-wrap h2 { margin: 0; font: 400 clamp(32px, 5vw, 42px)/1.05 var(--serif); }
+    .shelf-wrap > p { margin: 10px 0 0; color: var(--ink-soft); font-size: 12px; line-height: 1.65; max-width: 520px; }
+    .shelf-list { display: grid; gap: 12px; margin-top: 22px; }
+    .shelf-item { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 12px; border: 1px solid rgba(25,26,25,.12); background: rgba(255,253,248,.82); transition: border-color .2s, box-shadow .2s; }
+    .shelf-item:hover { border-color: rgba(80,102,245,.45); box-shadow: 0 10px 24px rgba(25,26,25,.06); }
+    .shelf-thumb { display: block; width: 92px; aspect-ratio: 4 / 3; padding: 0; border: 1px solid rgba(25,26,25,.1); background: var(--white); overflow: hidden; cursor: pointer; }
+    .shelf-thumb svg, .shelf-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .shelf-info { min-width: 0; }
+    .shelf-kicker { display: block; margin-bottom: 4px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+    .shelf-item h3 { margin: 0 0 4px; font: 400 20px/1.2 var(--serif); }
+    .shelf-title-btn { padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+    .shelf-title-btn:hover { color: var(--blue-dark); }
+    .shelf-item p { margin: 0; color: var(--ink-soft); font-size: 11px; line-height: 1.45; }
+    .shelf-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .shelf-open-btn { padding: 6px 10px; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; transition: background .2s, color .2s; }
+    .shelf-open-btn:hover { background: var(--ink); color: var(--paper); }
+    .remove-button { padding: 4px 2px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 9px; letter-spacing: .04em; text-decoration: underline; text-underline-offset: 3px; }
+    .remove-button:hover { color: #b43c2f; }
+    .shelf-empty { padding: 34px 14px; border: 1px dashed var(--rule); color: var(--muted); font: 19px/1.55 var(--serif); text-align: center; }
+    .shelf-backup { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 9px; }
+    .shelf-backup-actions { display: flex; align-items: center; gap: 12px; }
+    .shelf-backup-btn { padding: 0; border: 0; background: transparent; color: var(--ink-soft); cursor: pointer; font-size: 9px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; }
+    .shelf-backup-btn:hover { color: var(--blue-dark); }
+    .toast { position: fixed; z-index: 50; right: 24px; bottom: 23px; max-width: min(360px, calc(100% - 48px)); padding: 14px 17px; background: var(--ink); color: white; box-shadow: 0 10px 40px rgba(0,0,0,.18); font-size: 11px; line-height: 1.5; opacity: 0; transform: translateY(12px); pointer-events: none; transition: .25s ease; }
+    .toast.visible { opacity: 1; transform: none; }
+    .toast strong { color: #f69b7f; }
+    .noscript { margin: 18px auto; padding: 16px; max-width: 800px; border: 1px solid var(--rule); font-size: 12px; }
+
+    @media (min-width: 1500px) { .hero::after { right: calc((100vw - var(--max))/2 - 240px); } }
+    @media (max-width: 900px) {
+      :root { --pad: clamp(22px, 4vw, 38px); }
+      .header-inner { height: 68px; }
+      .main-nav { gap: 16px; }
+      .main-nav a { font-size: 10px; }
+      .brand-name { font-size: 14px; }
+      .hero-grid { gap: 36px; }
+      .hero h1 { font-size: clamp(57px, 8vw, 76px); }
+      .work-card:nth-child(5n + 1) { grid-column: span 7; }
+      .work-card:nth-child(5n + 2) { grid-column: span 5; }
+      .work-card:nth-child(n + 3) { grid-column: span 6; }
+      .work-card:nth-child(5n + 4), .work-card:nth-child(5n + 5) { margin-top: 0; }
+    }
+    @media (max-width: 680px) {
+      :root { --pad: 20px; }
+      html { scroll-padding-top: 74px; }
+      .header-inner { height: 64px; gap: 10px; }
+      .brand { gap: 8px; }
+      .brand-mark { width: 30px; height: 30px; }
+      .brand-name { font-size: 13px; }
+      .main-nav { position: absolute; top: 63px; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--pad) 15px; border-bottom: 1px solid var(--rule); background: var(--paper); }
+      .main-nav.open { display: flex; }
+      .main-nav a { padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: 12px; }
+      .menu-button { display: block; }
+      .shelf-button { padding: 8px 10px; font-size: 9px; }
+      .hero { padding-top: 55px; padding-bottom: 74px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 37px; }
+      .hero h1 { max-width: 530px; font-size: clamp(63px, 15vw, 92px); }
+      .hero-copy p { margin-top: 21px; }
+      .hero-note { margin-top: 30px; }
+      .hero-visual { width: calc(100% - 15px); margin-left: 15px; justify-self: start; }
+      .art-tag { left: -18px; width: 88px; height: 88px; }
+      .art-tag strong { font-size: 21px; }
+      .hero-caption { font-size: 8px; }
+      .ticker { padding: 14px 0; }
+      .ticker-track span { font-size: 16px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 14px; }
+      .section-heading h2 { font-size: clamp(49px, 11vw, 68px); }
+      .heading-aside { max-width: 330px; }
+      .controls { align-items: stretch; flex-direction: column; gap: 14px; }
+      .filter-row { gap: 7px; }
+      .filter-button { padding: 8px 10px; font-size: 9px; }
+      .control-tools { justify-content: space-between; }
+      .search-box { width: 58%; }
+      .sort-select { max-width: 145px; }
+      .work-grid { column-gap: 12px; row-gap: 34px; }
+      .work-card, .work-card:nth-child(5n + 1), .work-card:nth-child(5n + 2), .work-card:nth-child(n + 3) { grid-column: span 6; margin-top: 0; }
+      .work-card:nth-child(odd) { transform: translateY(16px); }
+      .work-title { font-size: clamp(20px, 5vw, 27px); }
+      .work-meta-top { font-size: 8px; }
+      .work-summary { font-size: 12px; }
+      .remix-layout { grid-template-columns: 1fr; gap: 32px; }
+      .remix h2 { max-width: 500px; font-size: clamp(59px, 13vw, 82px); }
+      .ingredient-row { grid-template-columns: 1fr 26px 1fr; gap: 7px; }
+      .ingredient select { padding-inline: 8px; font-size: 12px; }
+      .plus-sign { width: 26px; }
+      .manifesto { grid-template-columns: 1fr; gap: 35px; }
+      .manifesto-mark { min-height: 115px; flex-direction: row; align-items: end; }
+      .manifesto-mark .big-mark { font-size: 100px; }
+      .offer-card { grid-template-columns: 1fr; align-items: start; }
+      .offer-card .button-primary { justify-self: start; }
+      .footer-top, .footer-bottom { align-items: start; flex-direction: column; }
+      .footer-bottom p:last-child { text-align: left; }
+      .shelf-wrap { padding: 20px 16px 24px; }
+      .shelf-item { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 10px; }
+      .shelf-thumb { width: 72px; }
+      .shelf-item h3 { font-size: 17px; }
+      .shelf-actions { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid rgba(25,26,25,.08); }
+    }
+    @media (max-width: 390px) {
+      .brand-name { font-size: 12px; }
+      .shelf-button { font-size: 8px; }
+      .filter-button { padding-inline: 8px; }
+      .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .work-meta-top { letter-spacing: .06em; }
+      .work-bottom { font-size: 9px; }
+      .work-title { font-size: 20px; }
+      .ingredient label { font-size: 8px; }
+      .ingredient select { font-size: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+
+    /* A spatial gallery built from native CSS depth—no WebGL or runtime library. */
+    body {
+      background:
+        radial-gradient(ellipse at 74% 14%, rgba(80,102,245,.13), transparent 34rem),
+        radial-gradient(ellipse at 4% 48%, rgba(232,121,89,.06), transparent 30rem),
+        var(--paper);
+    }
+    .hero { perspective: 1500px; }
+    .hero-grid { transform-style: preserve-3d; }
+    .hero-copy { transform: translateZ(26px); }
+    .hero-visual { z-index: 0; isolation: isolate; perspective: 1500px; perspective-origin: 50% 43%; transform-style: preserve-3d; }
+    .hero-visual::before { content: ""; position: absolute; z-index: -1; top: 6%; left: 13%; width: 78%; aspect-ratio: 1.3; border: 1px solid rgba(80,102,245,.3); border-radius: 50%; box-shadow: 0 0 0 20px rgba(80,102,245,.035), 0 0 0 42px rgba(80,102,245,.025); transform: translateZ(-110px) rotateX(70deg) rotateZ(-21deg); pointer-events: none; }
+    .hero-visual::after { content: ""; position: absolute; z-index: -2; inset: 9% 7% 0; background: radial-gradient(ellipse, rgba(80,102,245,.19), transparent 69%); filter: blur(22px); transform: translateZ(-150px) rotateX(52deg); pointer-events: none; }
+    .hero-art-frame { border-radius: 3px; transform: translateZ(30px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) rotate(1.2deg); transform-style: preserve-3d; box-shadow: 0 48px 76px rgba(41,40,35,.2), 0 13px 0 -4px #ded8c9, 0 25px 0 -9px #c9c1b1; transition: transform .42s cubic-bezier(.2,.75,.25,1), box-shadow .42s ease; }
+    .hero-art-frame::before { transform: translateZ(30px); }
+    .hero-art-frame::after { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(128deg, rgba(255,255,255,.42), transparent 35%, transparent 72%, rgba(38,43,73,.12)); mix-blend-mode: screen; opacity: .65; pointer-events: none; transform: translateZ(20px); }
+    .hero-art { position: relative; transform: translateZ(14px); box-shadow: 0 16px 34px rgba(25,26,25,.16); }
+    .hero-plinth { position: absolute; z-index: -1; left: 10%; bottom: 39px; width: 80%; height: 26px; border-radius: 50%; background: radial-gradient(ellipse, rgba(25,26,25,.25), rgba(80,102,245,.11) 45%, transparent 72%); filter: blur(4px); transform: translateZ(-60px) rotateX(72deg); pointer-events: none; }
+    .art-tag { border: 1px solid rgba(255,255,255,.38); transform: translateZ(100px) rotate(-11deg); }
+    .hero-caption { position: relative; transform: translateZ(42px); }
+    .orbit-dot { transform: translateZ(126px); animation: orbit-float 7s ease-in-out infinite; }
+    @keyframes orbit-float { 50% { transform: translateZ(126px) translateY(-11px); } }
+
+    .work-grid { perspective: 1500px; perspective-origin: 50% 18%; transform-style: preserve-3d; }
+    .work-card { position: relative; transform: translateZ(0); transform-style: preserve-3d; }
+    .work-art-button { border: 10px solid var(--white); border-bottom-width: 22px; border-radius: 3px; transform: perspective(1200px) rotateX(var(--tilt-x, 1deg)) rotateY(var(--tilt-y, 0deg)); transform-style: preserve-3d; box-shadow: 0 27px 40px rgba(25,26,25,.18), 0 11px 0 -4px #e2ddd1, 0 20px 0 -8px #cbc4b6; transition: transform .4s cubic-bezier(.2,.75,.25,1), box-shadow .4s ease; }
+    .work-art-button::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(130deg, rgba(255,255,255,.35), transparent 36%, transparent 74%, rgba(18,20,32,.12)); mix-blend-mode: screen; opacity: .55; pointer-events: none; transform: translateZ(22px); }
+    .work-art-button::after { z-index: 2; transform: translateZ(34px) translateY(5px); }
+    .work-art-button:hover::after, .work-art-button:focus-visible::after { transform: translateZ(34px); }
+    .work-art-button svg { position: relative; transform: translateZ(14px); filter: drop-shadow(0 12px 18px rgba(23,27,35,.2)); }
+    .work-art-button:hover svg { transform: translateZ(20px) scale(1.025); }
+    .work-meta-top, .work-title, .work-bottom, .work-summary { transform: translateZ(17px); }
+    .work-title:hover { transform: translateZ(25px); }
+    .work-card:hover .work-art-button { box-shadow: 0 36px 54px rgba(25,26,25,.23), 0 12px 0 -4px #e2ddd1, 0 23px 0 -8px #cbc4b6; }
+    .button-primary { box-shadow: 0 6px 0 rgba(38,52,143,.28), 0 16px 26px rgba(80,102,245,.18); transform: translateZ(18px); }
+    .button-primary:hover { transform: translateZ(22px) translateY(-2px); }
+    .remix-machine { perspective: 1200px; transform-style: preserve-3d; }
+    .ingredient select { transform: translateZ(18px); box-shadow: 0 9px 0 -5px rgba(243,240,232,.34); transition: transform .25s ease, border-color .25s ease; }
+    .ingredient select:focus { transform: translateZ(24px); }
+    .remix-submit { transform: translateZ(34px); box-shadow: 0 7px 0 #a45f4b, 0 18px 28px rgba(0,0,0,.24); }
+    .remix-submit:hover { transform: translateZ(40px) translateY(-3px); box-shadow: 0 9px 0 #a45f4b, 0 22px 34px rgba(0,0,0,.28); }
+    .detail-art { perspective: 1200px; }
+    .detail-art svg { transform: rotateX(2deg); box-shadow: 0 25px 44px rgba(25,26,25,.18); }
+    .source-citation { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; padding: 12px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .source-citation a { color: var(--blue-dark); font-weight: 750; text-underline-offset: 3px; text-decoration: underline; }
+    .source-citation a:hover { color: var(--ink); }
+    /* Give the museum a more authored, dimensional exhibition language. */
+    .hero { background: radial-gradient(ellipse at 72% 50%, rgba(255,255,255,.62), transparent 50%); }
+    .hero-art-frame { padding: 18px; background: linear-gradient(145deg,#fffefa,#e4ddcf 70%,#c9c0ae); border: 1px solid rgba(255,255,255,.92); box-shadow: 0 2px 0 rgba(255,255,255,.9), 0 10px 0 -4px #d9d1c2, 0 22px 0 -9px #b8ae9e, 0 48px 90px rgba(37,34,29,.28); }
+    .hero-art { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #d4c5ae; }
+    .hero-visual::before { width: 88%; left: 7%; top: 9%; border-color: rgba(80,102,245,.4); box-shadow: 0 0 0 22px rgba(80,102,245,.055), 0 0 0 48px rgba(80,102,245,.03); }
+    .hero-visual::after { inset: 3% 2% -4%; background: radial-gradient(ellipse,rgba(43,49,93,.25),rgba(232,121,89,.1) 43%,transparent 73%); filter: blur(30px); }
+    .art-tag { background: linear-gradient(145deg,#f08a69,#d95f47); box-shadow: 0 8px 0 -3px rgba(140,61,47,.25), 0 18px 34px rgba(164,75,56,.35); }
+    .orbit-dot { box-shadow: 0 0 0 8px rgba(80,102,245,.12), 0 0 28px 10px rgba(80,102,245,.25); }
+    .work-art-button { padding: 0 0 12px; border: 12px solid #fffefa; border-bottom-width: 28px; background: linear-gradient(145deg,#fffefa,#e5dfd2); box-shadow: 0 2px 0 white, 0 12px 0 -4px #d9d1c2, 0 23px 0 -9px #b8ae9e, 0 30px 48px rgba(25,26,25,.21); }
+    .work-art-button img { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transform: translateZ(18px); filter: saturate(.94) drop-shadow(0 12px 18px rgba(23,27,35,.2)); transition: transform .55s cubic-bezier(.2,.75,.25,1), filter .4s ease; }
+    .work-art-button:hover img { transform: translateZ(28px) scale(1.035); filter: saturate(1.04) drop-shadow(0 20px 22px rgba(23,27,35,.25)); }
+    .work-card:nth-child(5n + 2) .work-art-button img, .work-card:nth-child(5n + 5) .work-art-button img { aspect-ratio: 1.12; }
+    .work-card:nth-child(5n + 1) .work-art-button { transform: perspective(1200px) rotateY(-1.5deg) rotateX(.5deg); }
+    .work-card:nth-child(5n + 2) .work-art-button { transform: perspective(1200px) rotateY(2deg) rotateX(-.5deg); }
+    .work-card:nth-child(5n + 3) .work-art-button { transform: perspective(1200px) rotateY(-1deg) rotateX(1deg); }
+    .detail-art img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 12px solid #fffefa; border-bottom-width: 24px; background: #e5dfd2; box-shadow: 0 14px 0 -5px #d9d1c2, 0 28px 48px rgba(25,26,25,.22); }
+    .work-meta-top span:last-child { color: var(--blue-dark); }
+    .gallery-note { max-width: 920px; padding-left: 13px; border-left: 2px solid var(--coral); }
+    @media (max-width: 680px) {
+      .hero-copy { transform: none; }
+      .hero-visual { perspective: 900px; }
+      .hero-art-frame { transform: translateZ(18px) rotate(1.2deg); }
+      .hero-plinth { bottom: 29px; height: 20px; }
+      .art-tag { transform: translateZ(54px) rotate(-11deg); }
+      .hero-caption { transform: translateZ(14px); }
+      .work-grid { perspective: 900px; }
+      .work-art-button { border-width: 7px; border-bottom-width: 16px; }
+      .hero-art-frame { padding: 10px; }
+      .detail-art img { border-width: 7px; border-bottom-width: 16px; }
+      .work-meta-top, .work-title, .work-bottom, .work-summary { transform: none; }
+    }
+    @media (hover: none), (pointer: coarse) {
+      .hero-art-frame { transform: translateZ(18px) rotate(1.2deg); }
+      .work-art-button { transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .orbit-dot { animation: none; }
+      .hero-art-frame, .work-art-button, .work-art-button svg, .button-primary, .ingredient select { transition: none !important; }
+    }
+
+    /* Consistent exhibit boxes: same image frame, metadata, story teaser and action for every idea. */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 286px), 1fr));
+      align-items: stretch;
+      column-gap: clamp(18px, 2.4vw, 32px);
+      row-gap: clamp(24px, 3vw, 38px);
+    }
+    .work-card,
+    .work-card:nth-child(5n + 1),
+    .work-card:nth-child(5n + 2),
+    .work-card:nth-child(5n + 3),
+    .work-card:nth-child(5n + 4),
+    .work-card:nth-child(5n + 5),
+    .work-card:nth-child(odd) {
+      display: flex;
+      min-width: 0;
+      grid-column: auto;
+      flex-direction: column;
+      align-self: stretch;
+      margin: 0;
+      transform: none;
+    }
+    .work-art-button,
+    .work-card:nth-child(5n + 1) .work-art-button,
+    .work-card:nth-child(5n + 2) .work-art-button,
+    .work-card:nth-child(5n + 3) .work-art-button {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      padding: 0 0 12px;
+      overflow: hidden;
+      transform: none;
+    }
+    .work-art-button svg,
+    .work-art-button img,
+    .work-card:nth-child(5n + 2) .work-art-button svg,
+    .work-card:nth-child(5n + 5) .work-art-button svg,
+    .work-card:nth-child(5n + 2) .work-art-button img,
+    .work-card:nth-child(5n + 5) .work-art-button img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      object-fit: cover;
+    }
+    .work-card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 16px 17px 18px;
+      border: 1px solid rgba(25,26,25,.11);
+      border-top: 0;
+      background: rgba(255,253,248,.74);
+      box-shadow: 0 14px 30px rgba(25,26,25,.055);
+    }
+    .work-meta-top { margin-top: 0; min-height: 2.4em; align-items: start; font-size: 8px; letter-spacing: .08em; transform: none; }
+    .work-meta-top span { max-width: 49%; }
+    .work-meta-top span:last-child { text-align: right; }
+    .work-title { min-height: 2.2em; margin: 10px 0 9px; font-size: clamp(22px, 2vw, 29px); transform: none; }
+    .work-bottom { min-height: 2em; align-items: center; transform: none; }
+    .work-summary { display: -webkit-box; min-height: 4.6em; margin: 12px 0 12px; overflow: hidden; color: var(--ink-soft); font-size: 13px; line-height: 1.55; -webkit-box-orient: vertical; -webkit-line-clamp: 3; transform: none; }
+    .read-more { display: inline-flex; width: fit-content; align-items: center; gap: 9px; margin-top: auto; padding: 8px 0 2px; border: 0; border-bottom: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; font-size: 10px; font-weight: 750; letter-spacing: .05em; }
+    .read-more:hover { color: var(--blue-dark); border-color: var(--blue); }
+    .work-card:hover .work-card-body { box-shadow: 0 19px 38px rgba(25,26,25,.09); }
+    .detail-art img { width: 100%; object-fit: cover; }
+    @media (max-width: 680px) {
+      .work-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+      .work-meta-top, .work-title, .work-bottom, .work-summary { transform: none; }
+      .work-card-body { padding: 13px 14px 16px; }
+      .work-title { font-size: clamp(20px, 4vw, 25px); }
+      .work-summary { font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .work-card, .work-card-body, .read-more { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the gallery</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="The Museum of Almost home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path class="logo-frame" d="M22.5 6.5H8a1.5 1.5 0 0 0-1.5 1.5v24A1.5 1.5 0 0 0 8 33.5h24a1.5 1.5 0 0 0 1.5-1.5V17.5" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/><path class="logo-inner" d="M18.5 11.5H11.5v17h17v-7" stroke-width="1" stroke-linecap="square"/><path class="logo-spark" d="M30.5 3.2c.45 4.4 1.9 5.85 6.3 6.3-4.4.45-5.85 1.9-6.3 6.3-.45-4.4-1.9-5.85-6.3-6.3 4.4-.45 5.85-1.9 6.3-6.3Z"/><circle class="logo-dot" cx="15.5" cy="24.5" r="2.1"/></svg></span>
+        <span class="brand-name">The Museum <span>of Almost</span></span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="#gallery">The gallery</a>
+        <a href="#remix">Remix room</a>
+        <a href="#offer">Offer an idea</a>
+      </nav>
+      <div class="header-actions">
+        <button class="shelf-button" type="button" data-open-shelf>My idea shelf <span class="shelf-count" id="shelfCount">0</span></button>
+        <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" id="top" aria-labelledby="heroTitle">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker eyebrow"><span class="line"></span> An idea-art gallery · Issue No. 01</div>
+          <h1 id="heroTitle">Ideas with <em>afterlives.</em></h1>
+          <p>Explore a gallery of almosts and imagined futures. Save a spark, then remix two ideas into something new.</p>
+          <div class="hero-cta">
+            <a class="button-primary" href="#gallery">Enter the gallery <span class="arrow" aria-hidden="true">↘</span></a>
+            <a class="text-link" href="#remix">Or make a new idea <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-note">A playful prototype · no payment or signup</div>
+        </div>
+        <div class="hero-visual">
+          <div class="orbit-dot" aria-hidden="true"></div>
+          <div class="hero-art-frame"><img class="hero-art" src="assets/images/hero-gallery.webp" width="2496" height="1664" fetchpriority="high" alt="A miniature after-hours gallery diorama with a cobalt portal opening into an impossible garden"></div>
+          <div class="hero-plinth" aria-hidden="true"></div>
+          <div class="art-tag" aria-label="Opening installation, idea number one"><strong>01</strong><span>opening<br>installation</span></div>
+          <div class="hero-caption"><span>A little world after hours</span><span>01 / 14 · opening collection</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="The museum's motto">
+      <div class="ticker-track" aria-hidden="true">
+        <span>Unfinished is a place, not a verdict.</span><b>✳</b><span>Leave room for wonder.</span><b>✳</b><span>Collect the spark. Keep the question.</span><b>✳</b><span>Unfinished is a place, not a verdict.</span><b>✳</b><span>Leave room for wonder.</span><b>✳</b><span>Collect the spark. Keep the question.</span><b>✳</b>
+      </div>
+    </div>
+
+    <section class="section shell" id="gallery" aria-labelledby="galleryTitle">
+      <div class="section-topline"><span class="section-index">01 / The opening collection</span><span class="micro">Fourteen starting points · many possible endings</span></div>
+      <div class="section-heading">
+        <h2 id="galleryTitle">Take your time.<br><em>Enter another world.</em></h2>
+        <p class="heading-aside">Each framed work opens into a small world of its own. Read the idea’s story, meet its creator, and take a closer look.</p>
+      </div>
+      <div class="controls">
+        <div class="filter-row" role="group" aria-label="Filter ideas by category">
+          <button class="filter-button" type="button" data-category="all" aria-pressed="true">All works</button>
+          <button class="filter-button" type="button" data-category="tiny-worlds" aria-pressed="false">Tiny worlds</button>
+          <button class="filter-button" type="button" data-category="soft-systems" aria-pressed="false">Soft systems</button>
+          <button class="filter-button" type="button" data-category="odd-utilities" aria-pressed="false">Odd utilities</button>
+          <button class="filter-button" type="button" data-category="future-myths" aria-pressed="false">Future myths</button>
+        </div>
+        <div class="control-tools">
+          <label class="search-box" aria-label="Search ideas">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.8" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <input id="searchInput" type="search" placeholder="Find a little wonder" autocomplete="off">
+          </label>
+          <label class="visually-hidden" for="sortSelect">Sort exhibits</label>
+          <select class="sort-select" id="sortSelect" aria-label="Sort exhibits">
+            <option value="featured">Curator's order</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="newest">Newest first</option>
+          </select>
+        </div>
+      </div>
+      <p class="gallery-note">Displayed prices are illustrative only. Saving an idea is a demo interaction and does not transfer rights.</p>
+      <div class="work-grid" id="workGrid" aria-live="polite" aria-busy="false">
+        <article class="work-card">
+          <button class="work-art-button" type="button" aria-label="Open A Library That Lends You Your Future Memories">
+            <svg viewBox="0 0 600 440" role="img" aria-label="A moonlit library in a floating garden"><rect width="600" height="440" fill="#cbd8c3"/><circle cx="471" cy="100" r="52" fill="#f6c88e"/><path d="M0 332c124-81 219-35 312 0s186 54 288-7v115H0Z" fill="#819a7c"/><path d="M142 332V173a113 113 0 0 1 226 0v159Z" fill="#506c69"/><path d="M180 332V175a75 75 0 0 1 150 0v157Z" fill="#e8d9b5"/><path d="M201 207h109v15H201zm0 35h109v15H201zm0 35h109v15H201z" fill="#d38e67"/><path d="M104 366c57-26 122-26 181 0m33 0c55-30 107-29 173 0" fill="none" stroke="#4a665c" stroke-width="6" stroke-linecap="round"/></svg>
+          </button>
+          <div class="work-meta-top"><span>01 · Tiny worlds</span><span>Original thought</span></div>
+          <button class="work-title" type="button">A Library That Lends You Your Future Memories</button>
+          <div class="work-bottom"><span class="creator">Mina Ito</span><span class="price-tag">$42 · display only</span></div>
+        </article>
+        <article class="work-card">
+          <button class="work-art-button" type="button" aria-label="Open Weather for Unsent Letters">
+            <svg viewBox="0 0 600 440" role="img" aria-label="Paper letters drifting across a lilac sky"><rect width="600" height="440" fill="#b7a9ca"/><circle cx="130" cy="98" r="55" fill="#f5e3bd"/><path d="M0 283c110-60 206-16 294 4s173 13 306-41v194H0Z" fill="#65738b"/><path d="m148 191 126-44 67 109-126 45z" fill="#f7e9d2"/><path d="m274 147 86 57-86 50-86-57z" fill="#f2d1a8"/><path d="m360 204-86 50v101l86-47z" fill="#cf8a75"/><path d="M83 339c100-35 187-27 280 11s162 20 237-5" fill="none" stroke="#ddd2e7" stroke-width="5"/></svg>
+          </button>
+          <div class="work-meta-top"><span>02 · Soft systems</span><span>Original thought</span></div>
+          <button class="work-title" type="button">Weather for Unsent Letters</button>
+          <div class="work-bottom"><span class="creator">Jo Santiago</span><span class="price-tag">$28 · display only</span></div>
+        </article>
+        <article class="work-card">
+          <button class="work-art-button" type="button" aria-label="Open A Garden That Grows When Someone Listens">
+            <svg viewBox="0 0 600 440" role="img" aria-label="A surreal listening garden in a warm field"><rect width="600" height="440" fill="#edc1a1"/><circle cx="448" cy="92" r="51" fill="#fff0cd"/><path d="M0 271c115-29 205-18 295 15 96 35 201 38 305 2v152H0Z" fill="#879a78"/><path d="M299 375V161m0 91c-72-77-113-63-139 1m139 17c73-91 124-72 149-4" fill="none" stroke="#465b4f" stroke-width="9" stroke-linecap="round"/><g fill="#d9785d"><ellipse cx="159" cy="245" rx="23" ry="39" transform="rotate(-35 159 245)"/><ellipse cx="439" cy="244" rx="24" ry="38" transform="rotate(34 439 244)"/><ellipse cx="286" cy="147" rx="20" ry="34" transform="rotate(-7 286 147)"/></g><g fill="#f5dfb5"><circle cx="251" cy="260" r="11"/><circle cx="354" cy="244" r="12"/><circle cx="299" cy="320" r="9"/></g></svg>
+          </button>
+          <div class="work-meta-top"><span>03 · Soft systems</span><span>Original thought</span></div>
+          <button class="work-title" type="button">A Garden That Grows When Someone Listens</button>
+          <div class="work-bottom"><span class="creator">T. Okafor</span><span class="price-tag">$64 · display only</span></div>
+        </article>
+      </div>
+      <noscript><p class="noscript">The opening pieces are on view, but the interactive gallery needs JavaScript for search, collecting, creating and remixing ideas.</p></noscript>
+    </section>
+
+    <section class="section remix" id="remix" aria-labelledby="remixTitle">
+      <div class="shell">
+        <div class="section-topline"><span class="section-index">02 / The Remix Room</span><span class="micro">Good ideas like good company</span></div>
+        <div class="remix-layout">
+          <div>
+            <h2 id="remixTitle">Two sparks.<br><em>One odd little</em><br>what if.</h2>
+            <p class="remix-intro">Pick any two exhibits and let the gallery play matchmaker. The result is a creative prompt—not an AI oracle, just a small nudge toward a brand-new possibility.</p>
+          </div>
+          <div class="remix-machine">
+            <div class="ingredient-row">
+              <div class="ingredient"><label for="ideaOne">Ingredient A</label><select id="ideaOne" aria-label="First idea"></select></div>
+              <div class="plus-sign" aria-hidden="true">+</div>
+              <div class="ingredient"><label for="ideaTwo">Ingredient B</label><select id="ideaTwo" aria-label="Second idea"></select></div>
+            </div>
+            <button class="button-primary remix-submit" id="remixButton" type="button">Mix the ingredients <span class="arrow" aria-hidden="true">✳</span></button>
+            <div class="remix-result" id="remixResult" aria-live="polite" hidden>
+              <div class="result-label">A remix edition from the room <span id="promptEdition">· 01</span></div>
+              <div class="remix-preview-card">
+                <div class="remix-preview-art" id="remixPreviewArt"></div>
+                <div class="remix-preview-meta">
+                  <span class="result-label" id="remixPreviewMeta"></span>
+                  <h3 id="remixPreviewTitle"></h3>
+                  <p id="remixPreviewIdea"></p>
+                </div>
+              </div>
+              <p class="result-prompt" id="promptText"></p>
+              <p class="result-credit" id="promptCredit"></p>
+              <div class="remix-preview-actions">
+                <button class="remix-add-btn" id="remixAddGallery" type="button">Add to gallery <span aria-hidden="true">+</span></button>
+                <button class="text-link" id="remixAgain" type="button" style="color:var(--paper);border-color:rgba(243,240,232,.55)">Try a different angle <span aria-hidden="true">↻</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto shell" aria-labelledby="manifestoTitle">
+      <div class="manifesto-mark"><span class="big-mark" aria-hidden="true">“</span><span class="catalog">A note from the curator · Issue No. 01</span></div>
+      <div class="manifesto-copy">
+        <h2 id="manifestoTitle">Not every idea needs to be <em>finished.</em></h2>
+        <p>Some ideas are doorways. Some are tiny rebellions against the ordinary. Here, they get to be seen before they become plans, products or anything else at all.</p>
+        <p class="legal-note">This is a creative demo, not a real marketplace. Display prices are pretend; collecting does not cost money, assign ownership or grant rights. New exhibits live only in this browser.</p>
+      </div>
+    </section>
+
+    <section class="offer shell" id="offer" aria-labelledby="offerTitle">
+      <div class="offer-card">
+        <div>
+          <div class="eyebrow">03 / Leave something behind</div>
+          <h2 id="offerTitle">Have an almost?</h2>
+          <p>Give your unfinished thought a title, a story and a place on the wall. No pitch deck required. No judgment, either.</p>
+          <p class="offer-disclaimer">Prototype note: your submission is saved on this device only. Other visitors will not see it, and no idea is sold or licensed.</p>
+        </div>
+        <button class="button-primary" type="button" data-open-submit>Make an exhibit <span class="arrow" aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      <div class="footer-top">
+        <a class="brand" href="#top" aria-label="The Museum of Almost, back to top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path class="logo-frame" d="M22.5 6.5H8a1.5 1.5 0 0 0-1.5 1.5v24A1.5 1.5 0 0 0 8 33.5h24a1.5 1.5 0 0 0 1.5-1.5V17.5" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/><path class="logo-inner" d="M18.5 11.5H11.5v17h17v-7" stroke-width="1" stroke-linecap="square"/><path class="logo-spark" d="M30.5 3.2c.45 4.4 1.9 5.85 6.3 6.3-4.4.45-5.85 1.9-6.3 6.3-.45-4.4-1.9-5.85-6.3-6.3 4.4-.45 5.85-1.9 6.3-6.3Z"/><circle class="logo-dot" cx="15.5" cy="24.5" r="2.1"/></svg></span><span class="brand-name">The Museum <span>of Almost</span></span></a>
+        <div class="footer-links"><a href="#gallery">Visit the gallery</a><a href="#remix">Remix a thought</a><a href="#offer">Add an exhibit</a><a href="#aboutDemo">About the demo</a></div>
+      </div>
+      <div class="footer-bottom" id="aboutDemo"><p>© The Museum of Almost · A small experiment in idea collecting.</p><p>Nothing here is a real transaction. No account, payment, license or transfer of rights.</p></div>
+    </div>
+  </footer>
+
+  <dialog id="detailDialog" aria-labelledby="detailTitle">
+    <div class="dialog-head"><span class="micro" id="detailHeadMeta">An exhibit · from the opening collection</span><div class="dialog-head-actions"><button class="dialog-nav-btn" id="detailShare" type="button" aria-label="Copy link to exhibit" title="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5a3.2 3.2 0 0 0 4.5 0l2-2a3.2 3.2 0 0 0-4.5-4.5l-1 1"/><path d="M9.5 6.5a3.2 3.2 0 0 0-4.5 0l-2 2a3.2 3.2 0 0 0 4.5 4.5l1-1"/></svg></button><button class="dialog-nav-btn" id="detailPrev" type="button" aria-label="Previous exhibit" title="Previous (←)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 8h-9"/><path d="M7 4.5 3.5 8 7 11.5"/></svg></button><button class="dialog-nav-btn" id="detailNext" type="button" aria-label="Next exhibit" title="Next (→)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/><path d="M9 4.5 12.5 8 9 11.5"/></svg></button><span class="dialog-divider" aria-hidden="true"></span><button class="dialog-close" type="button" data-close aria-label="Close exhibit" title="Close (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div>
+    <div class="detail-content" id="detailContent"></div>
+  </dialog>
+  <dialog id="submitDialog" aria-labelledby="submitTitle">
+    <div class="dialog-head"><span class="micro">Creator's desk · a browser-local prototype</span><button class="dialog-close" type="button" data-close aria-label="Close submission form" title="Close (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+    <form class="form-wrap" id="submitForm">
+      <h2 id="submitTitle">Give your almost a wall.</h2>
+      <p class="form-intro">Offer a title, a glimpse of the idea, and an asking price for the exhibit card. Price is illustrative; this page cannot accept payment or grant rights.</p>
+      <div class="form-grid">
+        <div class="field"><label for="creatorName">Your name / studio</label><input id="creatorName" name="creator" maxlength="48" required placeholder="e.g. Mira Chen"></div>
+        <div class="field"><label for="workTitle">Exhibit title</label><input id="workTitle" name="title" maxlength="72" required placeholder="e.g. A teacup that remembers"></div>
+        <div class="field"><label for="workCategory">Gallery wing</label><select id="workCategory" name="category" required><option value="tiny-worlds">Tiny worlds</option><option value="soft-systems">Soft systems</option><option value="odd-utilities">Odd utilities</option><option value="future-myths">Future myths</option></select></div>
+        <div class="field"><label for="workPrice">Display asking price (USD)</label><input id="workPrice" name="price" type="number" min="1" max="9999" step="1" value="35" required><span class="field-help">A decorative demo value only—no one will be charged.</span></div>
+        <div class="field full"><label for="workStory">The idea / its story</label><textarea id="workStory" name="story" minlength="20" maxlength="420" required placeholder="What is the thought? What small world or possibility does it open? (20–420 characters)"></textarea><span class="field-help">Your entry is saved to this browser, not published to a shared gallery.</span></div>
+        <div class="field full"><label for="workIdea">The idea in one clear sentence (shown last)</label><textarea id="workIdea" name="idea" minlength="12" maxlength="180" required placeholder="State plainly what this exhibit imagines or makes possible."></textarea><span class="field-help">This short, plain-language statement appears at the end of the exhibit and on its gallery card.</span></div>
+        <div class="field full">
+          <label for="workImage">Exhibit visual (optional)</label>
+          <div class="visual-upload">
+            <input id="workImage" name="image" type="file" accept="image/*">
+            <span class="field-help">JPG, PNG, or WebP — compressed automatically and stored only in this browser. Skip to use a generated museum illustration.</span>
+            <div class="visual-preview" id="visualPreview" hidden>
+              <img id="visualPreviewImg" alt="Preview of your uploaded exhibit visual">
+              <button class="visual-clear-btn" id="visualClearBtn" type="button">Remove image</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="form-actions"><small>By adding it, you are only making a local demo card. This prototype does not sell, register or transfer intellectual-property rights.</small><button class="button-primary" type="submit">Add to this browser <span class="arrow" aria-hidden="true">↗</span></button></div>
+    </form>
+  </dialog>
+  <dialog id="shelfDialog" aria-labelledby="shelfTitle">
+    <div class="dialog-head"><span class="micro">A collection with no checkout</span><button class="dialog-close" type="button" data-close aria-label="Close idea shelf" title="Close (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+    <div class="shelf-wrap"><h2 id="shelfTitle">Your idea shelf</h2><p>These are demo saves in this browser only. Nothing was bought, and all idea rights stay with their creators.</p><div id="shelfRemixBar"></div><div class="shelf-list" id="shelfList"></div><div class="shelf-backup"><span>Saved locally in this browser only.</span><div class="shelf-backup-actions"><button class="shelf-backup-btn" id="exportMuseumBtn" type="button">Export JSON</button><button class="shelf-backup-btn" id="importMuseumBtn" type="button">Import JSON</button><input id="importMuseumInput" type="file" accept="application/json,.json" hidden></div></div></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/remixes.js"></script>
+  <script>
+    (() => {
+      "use strict";
+      const STORE = { created: "museum-almost-created-v1", collected: "museum-almost-collected-v1" };
+      const categoryNames = { "tiny-worlds": "Tiny worlds", "soft-systems": "Soft systems", "odd-utilities": "Odd utilities", "future-myths": "Future myths" };
+      const palettes = [
+        { bg: "#cbd8c3", mid: "#80977a", dark: "#435a52", light: "#f5e4bf", accent: "#e88a68", blue: "#677f9b" },
+        { bg: "#b6a9ca", mid: "#787590", dark: "#41475b", light: "#f0dfc3", accent: "#e58d79", blue: "#728fa1" },
+        { bg: "#ecc4a7", mid: "#a4a77e", dark: "#4d6555", light: "#f9e7bf", accent: "#c9755d", blue: "#75858b" },
+        { bg: "#b9d5d1", mid: "#8bafa8", dark: "#405c60", light: "#f4e8cf", accent: "#ef9a69", blue: "#777da6" },
+        { bg: "#e3c89d", mid: "#c08c66", dark: "#555547", light: "#f8eacf", accent: "#ce6655", blue: "#748c78" },
+        { bg: "#c4c8d9", mid: "#9098ac", dark: "#50546b", light: "#f1dfc3", accent: "#da896e", blue: "#617b91" },
+        { bg: "#edd3ca", mid: "#b48f91", dark: "#524b59", light: "#fbebcf", accent: "#e88658", blue: "#71889a" },
+        { bg: "#c9d2ab", mid: "#9aa275", dark: "#4d5849", light: "#f4deb1", accent: "#d57a64", blue: "#628494" }
+      ];
+      const seedWorks = [
+        { id: "seed-01", title: "A Library That Lends You Your Future Memories", creator: "Mina Ito", category: "tiny-worlds", price: 42, art: 0, image: "/assets/images/future-memories.webp", motif: "future memories", edition: "01 / 12", story: "A quiet library keeps memories you have not made yet: the smell of rain on your first solo trip, a laugh you will share with someone you have not met. You can borrow one for an afternoon, but you must return it with a new detail." },
+        { id: "seed-02", title: "Weather for Unsent Letters", creator: "Jo Santiago", category: "soft-systems", price: 28, art: 1, image: "/assets/images/weather-unsent-letters.webp", motif: "unspoken words", edition: "02 / open", story: "A pocket forecast turns the letters you never sent into weather: a light drizzle for a gentle goodbye, a brief, theatrical thunderclap for the words that still need saying. No message is delivered. The sky simply lets you feel it." },
+        { id: "seed-03", title: "A Garden That Grows When Someone Listens", creator: "T. Okafor", category: "soft-systems", price: 64, art: 2, image: "/assets/images/listening-garden.webp", motif: "patient listening", edition: "03 / 08", story: "A community garden grows only while somebody is listening—to a neighbour, to a story told slowly, or to the wind. Its strangest harvest is a bench that appears exactly where a long conversation needs a pause." },
+        { id: "seed-04", title: "The Lost-and-Found for Shadows", creator: "Leo Varela", category: "odd-utilities", price: 36, art: 3, image: "/assets/images/lost-and-found-shadows.webp", motif: "borrowed shade", edition: "04 / open", story: "A tiny office returns the shadows people have misplaced: the afternoon shade of a favourite tree, the long silhouette of a childhood street. Bring a description and a little patience; the shadows are filed by the way they made you feel." },
+        { id: "seed-05", title: "The Last Shop on the Way to Sleep", creator: "Noor Rahman", category: "tiny-worlds", price: 72, art: 4, image: "/assets/images/last-shop-sleep.webp", motif: "night-time wishes", edition: "05 / 05", story: "Open only in the minute before sleep, this shop sells small things you forgot you needed: a spare bit of courage, a jar for tomorrow's first thought, and a very small ladder for the dream you cannot quite reach." },
+        { id: "seed-06", title: "A Map of Places Where Time Goes Quiet", creator: "Ari Calder", category: "soft-systems", price: 55, art: 5, image: "/assets/images/quiet-places-map.webp", motif: "quiet time", edition: "06 / 10", story: "A living map marks the little pockets where the day loosens its grip: the bus seat just before your stop, a warm patch of floor, the kitchen at 2 a.m. Add your own coordinates, but never a street address." },
+        { id: "seed-07", title: "Moon for Someone Who Missed It", creator: "Sam K. Rivers", category: "future-myths", price: 49, art: 6, image: "/assets/images/moon-encore.webp", motif: "second chances", edition: "07 / open", story: "A wandering moon makes one gentle encore each night, appearing just over the horizon for anyone who missed the first show. The encore is brief, never announced, and always a little different." },
+        { id: "seed-08", title: "A Pocket Forecast for Brave Beginnings", creator: "Evie Rowe", category: "future-myths", price: 32, art: 7, image: "/assets/images/pocket-forecast.webp", motif: "small beginnings", edition: "08 / 14", story: "A paper forecast for things you have not quite begun yet. It cannot predict the outcome, but it can tell you when to take the first small step—and when a cup of tea is a perfectly good plan." },
+        { id: "reimagined-listening-room", title: "A Listening Room with Permission", creator: "Museum reimagining", category: "soft-systems", price: null, art: 0, image: "/assets/images/listening-room.webp", motif: "music discovery built on artist permission", edition: "Museum reimagining", notForSale: true, story: "A listening commons where discovery begins with artist-approved, licensed music. This museum concept imagines permission as part of the experience from day one." },
+        { id: "reimagined-sun-tracking-robot", title: "A Robot That Follows the Sun", creator: "Museum reimagining", category: "odd-utilities", price: null, art: 1, image: "/assets/images/sun-tracking-robot.webp", motif: "solar robotics with a path to adoption", edition: "Museum reimagining", notForSale: true, story: "A nimble solar-tracking robot built to keep its mechanisms affordable and serviceable in the field. This fresh museum concept explores a practical path from clever engineering to everyday adoption." },
+        { id: "reimagined-neighborhood-coop", title: "A Neighborhood Cleaning Co-op", creator: "Museum reimagining", category: "soft-systems", price: null, art: 2, image: "/assets/images/neighborhood-coop.webp", motif: "reliable local service built around repeat trust", edition: "Museum reimagining", notForSale: true, story: "A neighborhood cleaning cooperative built around trusted repeat visits and local worker relationships. This fresh museum concept puts stable schedules, worker wellbeing, and quality service at the heart of the model." },
+        { id: "internet-mending-table", title: "The Neighborhood Mending Table", creator: "Museum reimagining", category: "soft-systems", price: null, art: 3, image: "/assets/images/mending-table.webp", motif: "repair skills shared across a workbench", edition: "Public inspiration", notForSale: true, citationLabel: "City of Portland · Repair Cafés case study", citationUrl: "https://www.portland.gov/bps/scp/repair-cafes", story: "An open workbench pairs neighbors with volunteer fixers for lamps, bicycles, clothes and small appliances. Every repair comes with a lesson, so practical skills and useful objects both stay in the neighborhood." },
+        { id: "internet-cooler-route", title: "The Cooler-Route Club", creator: "Museum reimagining", category: "odd-utilities", price: null, art: 4, image: "/assets/images/cooler-route.webp", motif: "shade, water and safer summer walks", edition: "Public inspiration", notForSale: true, citationLabel: "Climate Central · urban heat solutions", citationUrl: "https://www.climatecentral.org/climate-matters/urban-heat-solutions", story: "A heat-aware walking guide links shady streets, tree canopies, cooler bus stops and public water points. Neighbors add verified observations, turning familiar routes into more comfortable journeys on hot days." },
+        { id: "internet-graywater-garden", title: "The Garden That Drinks Twice", creator: "Museum reimagining", category: "soft-systems", price: null, art: 5, image: "/assets/images/graywater-garden.webp", motif: "careful water reuse for resilient gardens", edition: "Public inspiration", notForSale: true, citationLabel: "UC ANR · gardening with graywater", citationUrl: "https://ucanr.edu/blog/over-fence-alameda-county/article/gardening-graywater-sustainable-approach-water-conservation", story: "A neighborhood garden explores careful reuse of suitable household graywater for soil-level irrigation of appropriate plants. The concept emphasizes checking local rules, choosing safer water sources and avoiding practices that could harm people, plants or soil." }
+      ];
+      const remixFrames = [
+        (a, b) => `Build a tiny museum where “${a.title}” is the only door and “${b.title}” is the last thing visitors can borrow. What must they return before they leave?`,
+        (a, b) => `Imagine “${a.motif}” and “${b.motif}” share a one-room shop that opens for just seven minutes. What is the strange, useful thing on its counter?`,
+        (a, b) => `Write the first page of a field guide to the place where “${a.title}” meets “${b.title}.” Include one sound, one impossible rule, and a reason to visit twice.`,
+        (a, b) => `Invent a gentle public ritual that braids “${a.motif}” with “${b.motif}.” It must take less than a minute and leave the world a little kinder.`,
+        (a, b) => `Turn “${a.motif}” and “${b.motif}” into one object small enough to fit in a pocket. Give it a name that sounds like a place you already miss.`,
+        (a, b) => `What if “${a.title}” had to solve one tiny problem for “${b.title}”? Draw the result as an exhibit label from a museum 100 years in the future.`
+      ];
+      const seedIdeaStatements = {
+        "seed-01": "The library lets people borrow a memory from a future they have not lived yet, then return it with a new detail.",
+        "seed-02": "A pocket forecast turns unsent feelings into weather, helping people acknowledge them without delivering a message.",
+        "seed-03": "A community garden rewards attentive listening by growing shared places to rest and talk.",
+        "seed-04": "A small office helps people recover lost kinds of shade by matching remembered places to how they felt.",
+        "seed-05": "A shop open just before sleep offers small symbolic tools for tomorrow’s worries and hopes.",
+        "seed-06": "A living map marks everyday places where people can pause and experience a little quiet.",
+        "seed-07": "A wandering moon gives people who missed its first appearance a brief, unpredictable second chance to see it.",
+        "seed-08": "A paper forecast nudges people toward small first steps without pretending to predict the outcome.",
+        "reimagined-listening-room": "A music-discovery room lets listeners explore only music that artists have approved and licensed.",
+        "reimagined-sun-tracking-robot": "A low-cost, repairable robot turns its solar panels toward the sun to improve everyday solar collection.",
+        "reimagined-neighborhood-coop": "Neighbors organize trusted repeat cleaning visits through a cooperative that prioritizes workers and consistent service.",
+        "internet-mending-table": "Neighbors learn and share practical repair skills by fixing everyday objects together.",
+        "internet-cooler-route": "A community-maintained walking guide connects shady streets, cool stops and public water to make safer hot-day routes easier to find.",
+        "internet-graywater-garden": "A neighborhood garden carefully reuses suitable household graywater for irrigation, following local rules and safety practices."
+      };
+      const state = { created: readStore(STORE.created, []), collected: readStore(STORE.collected, []), category: "all", query: "", sort: "featured", promptCount: 0, toastTimer: null, currentDetailId: null, currentRemix: null, displayedIds: [] };
+      STORE.shelfSeeded = "museum-almost-sourced-shelf-v1";
+      let sourcedIdeasSeeded = false;
+      try { sourcedIdeasSeeded = localStorage.getItem(STORE.shelfSeeded) === "true"; } catch {}
+      if (!sourcedIdeasSeeded) {
+        const sourcedIds = ["internet-mending-table", "internet-cooler-route", "internet-graywater-garden"];
+        state.collected = [...new Set([...state.collected, ...sourcedIds])];
+        writeStore(STORE.collected, state.collected);
+        try { localStorage.setItem(STORE.shelfSeeded, "true"); } catch {}
+      }
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+      const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+      function readStore(key, fallback) { try { const value = JSON.parse(localStorage.getItem(key)); return Array.isArray(value) ? value : fallback; } catch { return fallback; } }
+      function writeStore(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } }
+      function allWorks() { return [...state.created, ...seedWorks]; }
+      function getWork(id) { return allWorks().find(work => work.id === id); }
+      function money(value) { return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(Number(value) || 0); }
+      function categoryName(value) { return categoryNames[value] || "New thought"; }
+      function ideaFor(work) {
+        if (typeof work.idea === "string" && work.idea.trim()) return work.idea.trim();
+        if (seedIdeaStatements[work.id]) return seedIdeaStatements[work.id];
+        const sentences = String(work.story || "").trim().split(/[\r\n.!?]+/).filter(Boolean);
+        return sentences[sentences.length - 1]?.trim() || "A new idea shared in the gallery.";
+      }
+      function artSvg(work, large = false) {
+        if (Array.isArray(work.remixImages) && work.remixImages.length === 2 && work.remixImages[0] && work.remixImages[1]) {
+          return `<span class="diptych-art" role="img" aria-label="Diptych combining artwork for ${esc(work.title)}"><img src="${esc(work.remixImages[0])}" width="2496" height="1664" loading="lazy" decoding="async" alt=""><img src="${esc(work.remixImages[1])}" width="2496" height="1664" loading="lazy" decoding="async" alt=""><span class="diptych-seam" aria-hidden="true">✳</span></span>`;
+        }
+        if (work.image) return `<img src="${esc(work.image)}" width="2496" height="1664" loading="lazy" decoding="async" alt="Three-dimensional museum miniature illustrating ${esc(work.title)}">`;
+        const p = palettes[Math.abs(Number(work.art) || 0) % palettes.length];
+        const scenes = [
+          `<circle cx="475" cy="96" r="57" fill="${p.light}"/><path d="M0 340c122-78 215-40 307-3 92 38 183 33 293-9v112H0Z" fill="${p.mid}"/><path d="M154 336V178a146 146 0 0 1 292 0v158Z" fill="${p.dark}"/><path d="M196 336V181a104 104 0 0 1 208 0v155Z" fill="${p.bg}"/><path d="M228 213h144v16H228zm0 39h144v16H228zm0 39h144v16H228Z" fill="${p.accent}"/><path d="M64 376c80-33 138-31 205 4m53-3c76-39 128-28 205 3" fill="none" stroke="${p.dark}" stroke-width="7" stroke-linecap="round"/>`,
+          `<circle cx="151" cy="110" r="58" fill="${p.light}"/><path d="M0 296c106-66 207-29 292 8 91 39 195 28 308-23v159H0Z" fill="${p.dark}"/><path d="m187 167 132-43 91 113-134 48Z" fill="${p.light}"/><path d="m319 124 91 69-91 44-91-70Z" fill="${p.bg}"/><path d="m410 193-91 44v107l91-47Z" fill="${p.accent}"/><path d="M83 365c101-37 201-22 284 10s151 13 215-7" fill="none" stroke="${p.blue}" stroke-width="7" stroke-linecap="round"/><path d="M471 90v40m-20-20h40" stroke="${p.accent}" stroke-width="3"/>`,
+          `<circle cx="464" cy="100" r="50" fill="${p.light}"/><path d="M0 276c114-35 199-18 295 18 98 37 201 36 305 2v144H0Z" fill="${p.mid}"/><path d="M299 386V159m0 91c-71-75-112-60-144 3m144 17c68-90 127-72 149-5" fill="none" stroke="${p.dark}" stroke-width="10" stroke-linecap="round"/><g fill="${p.accent}"><ellipse cx="153" cy="245" rx="24" ry="39" transform="rotate(-35 153 245)"/><ellipse cx="444" cy="240" rx="24" ry="39" transform="rotate(33 444 240)"/><ellipse cx="286" cy="150" rx="20" ry="35"/></g><g fill="${p.light}"><circle cx="253" cy="260" r="11"/><circle cx="355" cy="244" r="12"/><circle cx="300" cy="325" r="10"/></g>`,
+          `<circle cx="113" cy="104" r="57" fill="${p.light}"/><path d="M0 319c128-50 211-43 310-9 108 37 197 12 290-31v161H0Z" fill="${p.blue}"/><path d="M134 329V205l79-42 79 42v124Z" fill="${p.light}"/><path d="M179 329v-82a35 35 0 0 1 70 0v82Z" fill="${p.accent}"/><path d="M324 324V163h160v161Z" fill="${p.dark}"/><path d="M347 188h114M347 216h114M347 244h114M347 272h114" stroke="${p.bg}" stroke-width="9"/><path d="M72 384h457" stroke="${p.dark}" stroke-width="5" stroke-linecap="round"/>`,
+          `<rect x="70" y="81" width="460" height="278" rx="3" fill="${p.bg}"/><circle cx="382" cy="137" r="42" fill="${p.light}"/><path d="M91 300c64-109 135-115 200-16 56-90 132-100 219 12v39H91Z" fill="${p.mid}"/><path d="M163 322V200c0-36 29-65 65-65s65 29 65 65v122Z" fill="${p.dark}"/><path d="M199 322v-96a29 29 0 0 1 58 0v96Z" fill="${p.accent}"/><path d="M91 358h438" stroke="${p.dark}" stroke-width="3"/>`,
+          `<circle cx="300" cy="214" r="142" fill="${p.bg}"/><circle cx="300" cy="214" r="105" fill="none" stroke="${p.light}" stroke-width="3" stroke-dasharray="2 12"/><path d="M300 97v234m-117-117h234m-200-83 166 166m0-166L217 280" stroke="${p.dark}" stroke-width="4" opacity=".75"/><path d="M300 146c-34 0-61 28-61 62 0 55 61 100 61 100s61-45 61-100c0-34-27-62-61-62Z" fill="${p.accent}"/><circle cx="300" cy="207" r="15" fill="${p.light}"/><path d="M74 373c108-36 231-29 452 2" fill="none" stroke="${p.blue}" stroke-width="7" stroke-linecap="round"/>`,
+          `<rect width="600" height="440" fill="${p.bg}"/><path d="M0 304c100-78 202-51 306-3 100 46 184 38 294-15v154H0Z" fill="${p.mid}"/><circle cx="334" cy="187" r="88" fill="${p.light}"/><circle cx="365" cy="160" r="88" fill="${p.bg}"/><path d="M93 338c41-50 93-54 130-13 36-54 91-58 130-8 34-46 80-42 127 6" fill="none" stroke="${p.dark}" stroke-width="8" stroke-linecap="round"/><g fill="${p.accent}"><circle cx="183" cy="273" r="9"/><circle cx="265" cy="256" r="8"/><circle cx="451" cy="285" r="10"/></g><path d="M102 111h42m-21-21v42m328 18h32m-16-16v32" stroke="${p.dark}" stroke-width="2"/>`,
+          `<circle cx="474" cy="105" r="51" fill="${p.light}"/><path d="M0 326c88-54 187-75 284-39 121 45 202 28 316-16v169H0Z" fill="${p.mid}"/><path d="M143 346c-6-103 25-164 94-164 70 0 101 61 94 164Z" fill="${p.dark}"/><path d="M183 342c1-60 18-100 54-100s54 40 54 100Z" fill="${p.accent}"/><path d="M323 351c6-81 34-124 85-124s79 43 85 124" fill="none" stroke="${p.blue}" stroke-width="13"/><path d="M91 380h420" stroke="${p.light}" stroke-width="3" opacity=".8"/>`
+        ];
+        const title = esc(work.title || "An idea in the collection");
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" role="img" aria-label="Artwork for ${title}"><rect width="600" height="440" fill="${p.bg}"/>${scenes[Math.abs(Number(work.art) || 0) % scenes.length]}<path d="M26 28h31M41.5 12.5v31" stroke="${p.dark}" stroke-width="2" opacity=".45"/><circle cx="42" cy="28" r="22" fill="none" stroke="${p.dark}" opacity=".25"/><text x="554" y="414" text-anchor="end" fill="${p.dark}" opacity=".72" font-family="Georgia,serif" font-size="15">M / A</text></svg>`;
+      }
+      function renderCard(work, index) {
+        const collectMark = state.collected.includes(work.id) ? " · on your shelf" : "";
+        const displayPrice = work.notForSale ? "Not for sale" : `${money(work.price)} · display only`;
+        const summary = work.story.length > 190 ? `${work.story.slice(0, 187).trimEnd()}…` : work.story;
+        const idea = ideaFor(work);
+        return `<article class="work-card" data-card="${esc(work.id)}"><button class="work-art-button" type="button" data-view="${esc(work.id)}" aria-label="Open ${esc(work.title)}">${artSvg(work)}</button><div class="work-card-body"><div class="work-meta-top"><span>${String(index + 1).padStart(2, "0")} · ${esc(categoryName(work.category))}</span><span>${esc(work.edition || "Original thought")}${collectMark}</span></div><h3 class="work-title">${esc(work.title)}</h3><div class="work-bottom"><span class="creator">${esc(work.creator)}</span><span class="price-tag">${displayPrice}</span></div><p class="work-summary">${esc(summary)}</p><p class="work-idea"><strong>The idea:</strong> ${esc(idea)}</p><button class="read-more" type="button" data-view="${esc(work.id)}" aria-label="Read more about ${esc(work.title)}">Read more <span aria-hidden="true">↗</span></button></div></article>`;
+      }
+      function renderGallery() {
+        const grid = $("#workGrid");
+        let works = allWorks().filter(work => (state.category === "all" || work.category === state.category) && (!state.query || `${work.title} ${work.creator} ${work.story} ${ideaFor(work)} ${categoryName(work.category)}`.toLowerCase().includes(state.query)));
+        if (state.sort === "price-asc") works.sort((a, b) => Number.isFinite(a.price) ? (Number.isFinite(b.price) ? a.price - b.price : -1) : (Number.isFinite(b.price) ? 1 : 0));
+        else if (state.sort === "price-desc") works.sort((a, b) => Number.isFinite(a.price) ? (Number.isFinite(b.price) ? b.price - a.price : -1) : (Number.isFinite(b.price) ? 1 : 0));
+        else if (state.sort === "newest") works.sort((a, b) => String(b.id).localeCompare(String(a.id)));
+        state.displayedIds = works.map(work => work.id);
+        grid.setAttribute("aria-busy", "true");
+        grid.innerHTML = works.length ? works.map(renderCard).join("") : `<div class="empty-state"><h3>Nothing on that wall yet.</h3><p>Try another phrase or visit all works. A blank patch is an invitation.</p></div>`;
+        grid.setAttribute("aria-busy", "false");
+        updateShelfCount();
+        renderRemixOptions();
+      }
+      function updateShelfCount() { $("#shelfCount").textContent = String(state.collected.length); }
+      function toast(message) {
+        const node = $("#toast"); node.innerHTML = message; node.classList.add("visible");
+        clearTimeout(state.toastTimer); state.toastTimer = setTimeout(() => node.classList.remove("visible"), 3600);
+      }
+      function openDialog(id) { const dialog = $(id); if (!dialog.open) dialog.showModal(); }
+      function closeDialog(from) { const dialog = from.closest("dialog"); if (dialog) dialog.close(); }
+      function updateUrlExhibit(id) {
+        try {
+          const url = new URL(window.location.href);
+          if (id) url.searchParams.set("exhibit", id);
+          else url.searchParams.delete("exhibit");
+          history.replaceState(null, "", url.pathname + url.search + url.hash);
+        } catch {}
+      }
+      function isLocalWork(id) { return state.created.some(work => work.id === id); }
+      function syncDetailNav() {
+        const idx = state.displayedIds.indexOf(state.currentDetailId);
+        const total = state.displayedIds.length;
+        const prevBtn = $("#detailPrev"), nextBtn = $("#detailNext");
+        if (prevBtn) prevBtn.disabled = total < 2 || idx === -1;
+        if (nextBtn) nextBtn.disabled = total < 2 || idx === -1;
+        const meta = $("#detailHeadMeta");
+        if (meta) meta.textContent = idx >= 0 ? `Exhibit ${String(idx + 1).padStart(2, "0")} of ${String(total).padStart(2, "0")}` : "An exhibit · from the collection";
+      }
+      function stepDetail(delta) {
+        const ids = state.displayedIds;
+        if (ids.length < 2) return;
+        const idx = ids.indexOf(state.currentDetailId);
+        if (idx === -1) return;
+        const nextIdx = (idx + delta + ids.length) % ids.length;
+        showDetail(ids[nextIdx]);
+      }
+      function showDetail(id) {
+        const work = getWork(id); if (!work) return;
+        state.currentDetailId = id;
+        const already = state.collected.includes(id);
+        const local = isLocalWork(id);
+        const byline = work.citationUrl
+          ? "A museum-created concept shaped by public research; source linked below."
+          : work.isRemix
+            ? `A museum remix edition combining two catalog ideas · added to this browser.`
+            : work.notForSale
+              ? "A museum-created concept · a fresh imagining, distinct from any past company or product."
+              : `An idea by ${esc(work.creator)} · One small world, offered with care.`;
+        const sourceNote = work.citationUrl
+          ? `<p class="source-citation"><span>Public reference · museum-created concept</span><a href="${esc(work.citationUrl)}" target="_blank" rel="noopener noreferrer">${esc(work.citationLabel)} ↗</a></p>`
+          : work.isRemix
+            ? `<p class="source-citation"><span>Remix edition · diptych built from two gallery exhibits</span></p>`
+            : work.notForSale
+              ? `<p class="source-citation"><span>Museum reimagining · not for sale</span></p>`
+              : "";
+        const priceBlock = work.notForSale
+          ? `<div class="detail-price">${work.isRemix ? "Remix edition" : "Museum exhibit"}<small>Not for sale · creative imagining</small></div>`
+          : `<div class="detail-price">${money(work.price)}<small>Illustrative asking price · no charge</small></div>`;
+        const actionLabel = already
+          ? "Remove from shelf"
+          : (work.notForSale ? "Save as inspiration" : "Collect in the demo");
+        const collectNote = work.notForSale
+          ? "A local inspiration save only. No company or person is represented as the creator of this museum imagining."
+          : "No payment, purchase, license or legal ownership transfer takes place.";
+        const colophon = work.notForSale
+          ? "A museum-created imagining, separate from any past company, product or founder intent. It is a creative exhibit, not a commercial offer."
+          : "The Museum of Almost is a prototype. This exhibit is a creative concept, not a commercial offer. All rights remain with the creator.";
+        const deleteBtn = local ? `<button class="detail-delete-btn" type="button" data-delete-work="${esc(work.id)}">Remove from gallery</button>` : "";
+        $("#detailContent").innerHTML = `<div class="detail-art">${artSvg(work, true)}</div><div class="detail-topline"><span>${esc(categoryName(work.category))} · ${esc(work.edition || "Original thought")}</span><span>${already ? "On your demo shelf" : "Available to explore"}</span></div><h2 id="detailTitle">${esc(work.title)}</h2><div class="detail-byline">${byline}</div><p class="detail-story">${esc(work.story)}</p>${sourceNote}<div class="detail-bottom">${priceBlock}<div class="collect-wrap"><button class="button-primary" type="button" data-collect="${esc(work.id)}">${already ? `${actionLabel} ×` : `${actionLabel} <span class="arrow" aria-hidden="true">✳</span>`}</button>${deleteBtn}<span class="collect-note">${collectNote}</span></div></div><p class="detail-colophon">${colophon}</p>`;
+        const ideaLine = document.createElement("p");
+        ideaLine.className = "detail-idea";
+        ideaLine.innerHTML = `<strong>The idea:</strong> ${esc(ideaFor(work))}`;
+        $("#detailContent").append(ideaLine);
+        syncDetailNav();
+        updateUrlExhibit(id);
+        openDialog("#detailDialog");
+      }
+      function collect(id) {
+        const work = getWork(id); if (!work) return;
+        const idx = state.collected.indexOf(id);
+        if (idx === -1) {
+          state.collected.unshift(id);
+          writeStore(STORE.collected, state.collected);
+          renderGallery(); showDetail(id);
+          toast(`<strong>Saved to your demo shelf.</strong><br>No money changed hands; all idea rights remain with ${esc(work.creator)}.`);
+        } else {
+          state.collected.splice(idx, 1);
+          writeStore(STORE.collected, state.collected);
+          renderGallery(); showDetail(id);
+          toast("Removed from your local demo shelf.");
+        }
+      }
+      function deleteWork(id) {
+        if (!isLocalWork(id)) return;
+        state.created = state.created.filter(work => work.id !== id);
+        writeStore(STORE.created, state.created);
+        state.collected = state.collected.filter(item => item !== id);
+        writeStore(STORE.collected, state.collected);
+        $("#detailDialog").close();
+        renderGallery();
+        toast("Removed from this browser's gallery.");
+      }
+      function renderShelf() {
+        const list = $("#shelfList");
+        const bar = $("#shelfRemixBar");
+        const works = state.collected.map(getWork).filter(Boolean);
+        if (bar) {
+          bar.innerHTML = works.length >= 2
+            ? `<div class="shelf-remix-bar"><span>Have ${works.length} sparks saved — combine two in the Remix Room.</span><div style="display:flex;align-items:center;gap:12px"><button class="shelf-remix-btn" type="button" data-remix-shelf>Remix 2 from shelf →</button><button class="remove-button" type="button" data-clear-shelf>Clear shelf</button></div></div>`
+            : works.length === 1
+              ? `<div style="text-align:right;margin-top:8px"><button class="remove-button" type="button" data-clear-shelf>Clear shelf</button></div>`
+              : "";
+        }
+        list.innerHTML = works.length ? works.map(work => `<div class="shelf-item"><button class="shelf-thumb" type="button" data-shelf-view="${esc(work.id)}" aria-label="Open ${esc(work.title)}">${artSvg(work)}</button><div class="shelf-info"><span class="shelf-kicker">${esc(categoryName(work.category))} · ${esc(work.creator)}</span><h3><button class="shelf-title-btn" type="button" data-shelf-view="${esc(work.id)}">${esc(work.title)}</button></h3><p>${esc(ideaFor(work))}</p></div><div class="shelf-actions"><button class="shelf-open-btn" type="button" data-shelf-view="${esc(work.id)}">Open ↗</button><button class="remove-button" type="button" data-uncollect="${esc(work.id)}">Remove</button></div></div>`).join("") : `<div class="shelf-empty">Your shelf is still an empty room.<br>Find a spark in the gallery and bring it here.</div>`;
+      }
+      function renderRemixOptions() {
+        const works = allWorks();
+        const first = $("#ideaOne"), second = $("#ideaTwo"); if (!first || !second) return;
+        const priorA = first.value, priorB = second.value;
+        const opts = works.map(work => `<option value="${esc(work.id)}">${esc(work.title)}</option>`).join("");
+        first.innerHTML = opts; second.innerHTML = opts;
+        if (works.some(work => work.id === priorA)) first.value = priorA;
+        else if (works.length > 1) first.value = works[0].id;
+        if (works.some(work => work.id === priorB) && priorB !== first.value) second.value = priorB;
+        else if (works.length > 1) second.value = works.find(work => work.id !== first.value)?.id || works[0].id;
+      }
+      function buildRemixEntry(a, b) {
+        const pairKey = [a.id, b.id].sort().join("__");
+        const id = `remix-${pairKey}`;
+        const preset = window.MUSEUM_REMIXES && window.MUSEUM_REMIXES[pairKey];
+        const imgA = a.image || (Array.isArray(a.remixImages) ? a.remixImages[0] : "");
+        const imgB = b.image || (Array.isArray(b.remixImages) ? b.remixImages[0] : "");
+        const remixImages = imgA && imgB ? [imgA, imgB] : undefined;
+        return {
+          id,
+          title: preset ? preset.title : `${a.title} × ${b.title}`,
+          creator: "Museum remix",
+          category: preset ? preset.category : a.category,
+          price: null,
+          art: (Math.abs(Number(a.art) || 0) + Math.abs(Number(b.art) || 0)) % palettes.length,
+          remixImages,
+          motif: preset ? preset.motif : `${a.motif} + ${b.motif}`,
+          edition: "Remix edition",
+          notForSale: true,
+          isRemix: true,
+          story: preset ? preset.story : `A visitor-made remix combining “${a.title}” (${a.motif}) with “${b.title}” (${b.motif}). Together they imagine a single shared exhibit built inside this browser.`,
+          idea: preset ? preset.idea : `Combines “${a.title}” and “${b.title}” into one hybrid museum concept.`
+        };
+      }
+      function syncRemixAddButton(remix) {
+        const btn = $("#remixAddGallery");
+        if (!btn || !remix) return;
+        const exists = state.created.some(work => work.id === remix.id);
+        btn.dataset.added = String(exists);
+        btn.innerHTML = exists ? `Open in gallery <span aria-hidden="true">↗</span>` : `Add to gallery <span aria-hidden="true">+</span>`;
+      }
+      function mix() {
+        const a = getWork($("#ideaOne").value), b = getWork($("#ideaTwo").value);
+        if (!a || !b) { toast("Add a second idea before mixing."); return; }
+        if (a.id === b.id) { toast("Two different sparks make a more interesting collision."); return; }
+        const remix = buildRemixEntry(a, b);
+        state.currentRemix = remix;
+        const frame = remixFrames[state.promptCount % remixFrames.length];
+        state.promptCount += 1;
+        $("#promptEdition").textContent = `· ${String(state.promptCount).padStart(2, "0")}`;
+        $("#remixPreviewArt").innerHTML = artSvg(remix);
+        $("#remixPreviewMeta").textContent = `${categoryName(remix.category)} · Remix edition`;
+        $("#remixPreviewTitle").textContent = remix.title;
+        $("#remixPreviewIdea").textContent = remix.idea;
+        $("#promptText").textContent = frame(a, b);
+        $("#promptCredit").textContent = `Built from “${a.title}” by ${a.creator} + “${b.title}” by ${b.creator}. Add it to your local gallery to view its diptych card alongside the collection.`;
+        syncRemixAddButton(remix);
+        $("#remixResult").hidden = false;
+      }
+      function addRemixToGallery() {
+        const remix = state.currentRemix;
+        if (!remix) return;
+        const existing = state.created.find(work => work.id === remix.id);
+        if (existing) { showDetail(existing.id); return; }
+        state.created.unshift(remix);
+        const saved = writeStore(STORE.created, state.created);
+        state.category = "all"; state.query = ""; $("#searchInput").value = "";
+        $$("[data-category]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.category === "all")));
+        renderGallery();
+        syncRemixAddButton(remix);
+        toast(saved ? `<strong>Added “${esc(remix.title)}” to the gallery.</strong><br>Scroll up or click “Open in gallery” to inspect it.` : "Could not save to browser storage.");
+      }
+      $("#detailDialog").addEventListener("close", () => { state.currentDetailId = null; updateUrlExhibit(null); });
+      $("#detailPrev").addEventListener("click", () => stepDetail(-1));
+      $("#detailNext").addEventListener("click", () => stepDetail(1));
+      const SHARE_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5a3.2 3.2 0 0 0 4.5 0l2-2a3.2 3.2 0 0 0-4.5-4.5l-1 1"/><path d="M9.5 6.5a3.2 3.2 0 0 0-4.5 0l-2 2a3.2 3.2 0 0 0 4.5 4.5l1-1"/></svg>';
+      const CHECK_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4 6.5 11.7l6.3-7"/></svg>';
+      let shareResetTimer = null;
+      $("#detailShare").addEventListener("click", async () => {
+        const btn = $("#detailShare");
+        const url = window.location.href;
+        try {
+          await navigator.clipboard.writeText(url);
+          btn.dataset.copied = "true";
+          btn.innerHTML = CHECK_ICON;
+          clearTimeout(shareResetTimer);
+          shareResetTimer = setTimeout(() => { delete btn.dataset.copied; btn.innerHTML = SHARE_ICON; }, 1600);
+          toast("Copied exhibit link to clipboard.");
+        } catch {
+          toast("Copy the URL from your address bar to share this exhibit.");
+        }
+      });
+      document.addEventListener("keydown", event => {
+        if (!$("#detailDialog").open) return;
+        if (event.key === "ArrowLeft") { event.preventDefault(); stepDetail(-1); }
+        else if (event.key === "ArrowRight") { event.preventDefault(); stepDetail(1); }
+      });
+      $("#workGrid").addEventListener("click", event => { const trigger = event.target.closest("[data-view]"); if (trigger) showDetail(trigger.dataset.view); });
+      document.addEventListener("click", event => {
+        const close = event.target.closest("[data-close]"); if (close) { closeDialog(close); return; }
+        if (event.target.matches("dialog")) { const box = event.target.getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) event.target.close(); }
+        if (event.target.closest("[data-open-submit]")) { event.preventDefault(); openDialog("#submitDialog"); }
+        if (event.target.closest("[data-open-shelf]")) { renderShelf(); openDialog("#shelfDialog"); }
+        if (event.target.closest("[data-remix-shelf]")) {
+          const savedWorks = state.collected.map(getWork).filter(Boolean);
+          if (savedWorks.length >= 2) {
+            $("#shelfDialog").close();
+            renderRemixOptions();
+            $("#ideaOne").value = savedWorks[0].id;
+            $("#ideaTwo").value = savedWorks[1].id;
+            mix();
+            $("#remix").scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          return;
+        }
+        const collectButton = event.target.closest("[data-collect]"); if (collectButton) collect(collectButton.dataset.collect);
+        const deleteButton = event.target.closest("[data-delete-work]"); if (deleteButton) { deleteWork(deleteButton.dataset.deleteWork); return; }
+        const shelfView = event.target.closest("[data-shelf-view]"); if (shelfView) { $("#shelfDialog").close(); showDetail(shelfView.dataset.shelfView); return; }
+        const removeButton = event.target.closest("[data-uncollect]"); if (removeButton) { state.collected = state.collected.filter(id => id !== removeButton.dataset.uncollect); writeStore(STORE.collected, state.collected); renderShelf(); renderGallery(); toast("Removed from your local demo shelf."); }
+        if (event.target.closest("[data-clear-shelf]")) { state.collected = []; writeStore(STORE.collected, state.collected); renderShelf(); renderGallery(); toast("Cleared your local demo shelf."); return; }
+        const filter = event.target.closest("[data-category]"); if (filter) { state.category = filter.dataset.category; $$("[data-category]").forEach(button => button.setAttribute("aria-pressed", String(button === filter))); renderGallery(); }
+      });
+      $("#searchInput").addEventListener("input", event => { state.query = event.target.value.trim().toLowerCase(); renderGallery(); });
+      $("#sortSelect").addEventListener("change", event => { state.sort = event.target.value; renderGallery(); });
+      $("#remixButton").addEventListener("click", mix);
+      $("#remixAgain").addEventListener("click", mix);
+      $("#remixAddGallery").addEventListener("click", addRemixToGallery);
+      $("#exportMuseumBtn").addEventListener("click", () => {
+        const payload = JSON.stringify({ app: "museum-of-almost", version: 1, exportedAt: new Date().toISOString(), created: state.created, collected: state.collected }, null, 2);
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "museum-of-almost-backup.json";
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+        toast("Exported your local museum backup as JSON.");
+      });
+      $("#importMuseumBtn").addEventListener("click", () => $("#importMuseumInput").click());
+      $("#importMuseumInput").addEventListener("change", async event => {
+        const file = event.target.files && event.target.files[0];
+        event.target.value = "";
+        if (!file) return;
+        try {
+          const data = JSON.parse(await file.text());
+          if (!data || !Array.isArray(data.created) || !Array.isArray(data.collected)) throw new Error("Invalid format");
+          const existingIds = new Set(state.created.map(w => w.id));
+          const mergedCreated = [...state.created];
+          for (const item of data.created) {
+            if (item && typeof item.id === "string" && typeof item.title === "string" && !existingIds.has(item.id)) {
+              mergedCreated.push(item);
+              existingIds.add(item.id);
+            }
+          }
+          state.created = mergedCreated;
+          state.collected = [...new Set([...state.collected, ...data.collected.filter(id => typeof id === "string")])];
+          writeStore(STORE.created, state.created);
+          writeStore(STORE.collected, state.collected);
+          renderGallery(); renderShelf();
+          toast(`<strong>Imported backup cleanly.</strong><br>Your shelf now holds ${state.collected.length} item${state.collected.length === 1 ? "" : "s"}.`);
+        } catch {
+          toast("Could not read that JSON backup file.");
+        }
+      });
+      let pendingImageData = "";
+      function clearPendingImage() {
+        pendingImageData = "";
+        const input = $("#workImage"), preview = $("#visualPreview"), img = $("#visualPreviewImg");
+        if (input) input.value = "";
+        if (img) img.removeAttribute("src");
+        if (preview) preview.hidden = true;
+      }
+      function compressUpload(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error("Could not read image"));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error("Invalid image file"));
+            img.onload = () => {
+              const maxW = 960;
+              const scale = Math.min(1, maxW / img.width);
+              const canvas = document.createElement("canvas");
+              canvas.width = Math.max(1, Math.round(img.width * scale));
+              canvas.height = Math.max(1, Math.round(img.height * scale));
+              canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+              let out = canvas.toDataURL("image/webp", 0.8);
+              if (!out.startsWith("data:image/webp")) out = canvas.toDataURL("image/jpeg", 0.82);
+              resolve(out);
+            };
+            img.src = String(reader.result);
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+      async function handleUploadFile(file) {
+        if (!file) { clearPendingImage(); return; }
+        if (!file.type.startsWith("image/")) { clearPendingImage(); toast("Please choose an image file (JPG, PNG, or WebP)."); return; }
+        try {
+          pendingImageData = await compressUpload(file);
+          $("#visualPreviewImg").src = pendingImageData;
+          $("#visualPreview").hidden = false;
+        } catch {
+          clearPendingImage();
+          toast("Could not load that image. Try a different file.");
+        }
+      }
+      $("#workImage").addEventListener("change", event => handleUploadFile(event.target.files && event.target.files[0]));
+      const dropZone = $(".visual-upload");
+      if (dropZone) {
+        ["dragenter", "dragover"].forEach(type => dropZone.addEventListener(type, event => { event.preventDefault(); dropZone.classList.add("drag-over"); }));
+        ["dragleave", "drop"].forEach(type => dropZone.addEventListener(type, event => { event.preventDefault(); dropZone.classList.remove("drag-over"); }));
+        dropZone.addEventListener("drop", event => { const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0]; if (file) handleUploadFile(file); });
+      }
+      $("#visualClearBtn").addEventListener("click", clearPendingImage);
+      $("#submitForm").addEventListener("submit", event => {
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        const entry = { id: `local-${Date.now()}`, title: String(form.get("title")).trim(), creator: String(form.get("creator")).trim(), category: String(form.get("category")), price: Math.max(1, Math.min(9999, Math.round(Number(form.get("price")) || 1))), story: String(form.get("story")).trim(), idea: String(form.get("idea")).trim(), art: Math.floor(Math.random() * palettes.length), edition: "local / browser only", motif: "a new possibility" };
+        if (pendingImageData) entry.image = pendingImageData;
+        state.created.unshift(entry);
+        const saved = writeStore(STORE.created, state.created);
+        clearPendingImage();
+        event.currentTarget.reset();
+        $("#submitDialog").close();
+        state.category = "all"; state.query = ""; $("#searchInput").value = "";
+        $$("[data-category]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.category === "all")));
+        renderGallery();
+        $("#gallery").scrollIntoView({ behavior: "smooth", block: "start" });
+        toast(saved ? "<strong>Your exhibit is on this browser's wall.</strong><br>It is not shared with other visitors." : "This browser could not save the exhibit. Try again with more storage available.");
+      });
+      const menuButton = $(".menu-button");
+      menuButton.addEventListener("click", () => { const expanded = menuButton.getAttribute("aria-expanded") === "true"; menuButton.setAttribute("aria-expanded", String(!expanded)); menuButton.setAttribute("aria-label", expanded ? "Open navigation" : "Close navigation"); $("#mainNav").classList.toggle("open", !expanded); });
+      $$("#mainNav a").forEach(link => link.addEventListener("click", () => { $("#mainNav").classList.remove("open"); menuButton.setAttribute("aria-expanded", "false"); menuButton.setAttribute("aria-label", "Open navigation"); }));
+      renderGallery();
+      try {
+        const initialExhibit = new URLSearchParams(window.location.search).get("exhibit");
+        if (initialExhibit && getWork(initialExhibit)) showDetail(initialExhibit);
+      } catch {}
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        let tiltedSurface = null;
+        const resetTilt = surface => { surface.style.removeProperty("--tilt-x"); surface.style.removeProperty("--tilt-y"); };
+        document.addEventListener("pointermove", event => {
+          const surface = event.target instanceof Element ? event.target.closest(".hero-art-frame, .work-art-button") : null;
+          if (tiltedSurface && tiltedSurface !== surface) resetTilt(tiltedSurface);
+          tiltedSurface = surface;
+          if (!surface) return;
+          const rect = surface.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - .5;
+          const y = (event.clientY - rect.top) / rect.height - .5;
+          surface.style.setProperty("--tilt-x", `${(-y * 7).toFixed(2)}deg`);
+          surface.style.setProperty("--tilt-y", `${(x * 9).toFixed(2)}deg`);
+        }, { passive: true });
+        document.addEventListener("pointerout", event => {
+          const surface = event.target instanceof Element ? event.target.closest(".hero-art-frame, .work-art-button") : null;
+          if (surface && !surface.contains(event.relatedTarget)) {
+            resetTilt(surface);
+            if (tiltedSurface === surface) tiltedSurface = null;
+          }
+        }, true);
+      }
+    })();
+  </script>
+</body>
+</html>

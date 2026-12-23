@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <rect width="256" height="256" rx="56" fill="#5066F5"/>
+  <!-- Warm paper outlined frame, intentionally open at top-right -->
+  <path d="M144 52H62a10 10 0 0 0-10 10v132a10 10 0 0 0 10 10h132a10 10 0 0 0 10-10v-82" stroke="#f6f3eb" stroke-width="13" stroke-linecap="square" stroke-linejoin="round"/>
+  <path d="M122 82H82v92h92v-40" stroke="#f6f3eb" stroke-width="6" stroke-linecap="square" opacity="0.34"/>
+  <!-- Four-point spark interrupting the open corner -->
+  <path d="M192 26c3 28 12 37 40 40-28 3-37 12-40 40-3-28-12-37-40-40 28-3 37-12 40-40Z" fill="#f6f3eb"/>
+  <!-- Warm coral accent -->
+  <circle cx="105" cy="151" r="13" fill="#f6b774"/>
+</svg>
