@@ -13,9 +13,11 @@
   <p>
     <a href="https://museum-of-almost-gallery.embarko.app"><strong>Visit the Live Museum ↗</strong></a>
     &nbsp;·&nbsp;
-    <a href="#features">Features</a>
+    <a href="#the-idea-behind-it">The Idea</a>
     &nbsp;·&nbsp;
-    <a href="#exhibit-collection">Collection</a>
+    <a href="#what-you-can-do">What It Does</a>
+    &nbsp;·&nbsp;
+    <a href="#gallery-preview">Gallery Preview</a>
     &nbsp;·&nbsp;
     <a href="#run-locally">Run Locally</a>
   </p>
@@ -31,48 +33,118 @@
 
 ---
 
-## About
+## The Idea Behind It
 
-**The Museum of Almost** is a self-contained static gallery that treats unfinished concepts, civic experiments, and speculative ideas as collectible museum exhibits. Every work pairs a handcrafted 3D miniature diorama photograph with a story, catalog metadata, and a plain-language one-sentence *“The idea”* statement.
+Most great ideas never become finished companies, apps, or products — they get scribbled in a notebook, paused halfway, or outlived by the moment that sparked them. Usually, the internet treats them like dead ends.
 
-No backend, no database, no build step, and no runtime dependencies — everything runs in a single browser session using `localStorage`.
+**The Museum of Almost** asks a gentler question: *what if unfinished ideas got a quiet room, good lighting, and a second life as art?*
 
----
-
-## Features
-
-| Feature | Details |
-| :--- | :--- |
-| **14 Curated Exhibits** | Each has its own local `WebP` miniature diorama (`assets/images/`), category tag, catalog number, story, and plain-language core idea. |
-| **91 Pre-Written Remixes** | [`remixes.js`](remixes.js) holds every unique pair (`14 × 13 ÷ 2 = 91`) with custom titles, stories, motifs, and dual-frame **museum diptych** artwork. Add any remix directly into the main gallery. |
-| **Detail Modal & Deep Links** | Browse smoothly with `←` / `→` buttons or arrow keys, share direct `?exhibit=<id>` URLs with a one-click copy button, and toggle shelf saves in place. |
-| **My Idea Shelf** | Framed `4:3` thumbnails, one-click open, remove/clear controls, a **Remix 2 from shelf** shortcut, and **Export / Import JSON** backup. |
-| **Offer an Idea** | Visitors can add their own exhibits locally with optional **drag-and-drop image upload** (auto-compressed client-side to WebP/JPEG so it fits cleanly in `localStorage`). |
-| **Search, Filter & Sort** | Instant filtering across four gallery wings (*Tiny worlds*, *Soft systems*, *Odd utilities*, *Future myths*), full-text search, and sorting. |
-| **Accessible & Responsive** | Semantic `<dialog>` modals, keyboard navigation, reduced-motion support, and mobile-friendly layouts. |
+Instead of a loud marketplace or a feed chasing trends, the site is staged like an **after-hours miniature museum**:
+- Warm paper walls, crisp editorial serif typography, and signature **ultramarine (`#5066F5`)** accents.
+- Every concept is photographed as a **handcrafted 3D miniature diorama** sitting on a travertine plinth — giving small thoughts the dignity of a real exhibition piece.
+- Every exhibit ends with a single, plain-language **“The idea”** sentence so the heart of a concept is never buried in jargon.
 
 ---
 
-## Exhibit Collection
+## What You Can Do
 
-| # | Exhibit | Category | Link |
-| :-: | :--- | :--- | :--- |
-| 01 | **A Library That Lends You Your Future Memories** | Tiny worlds | [Open ↗](https://museum-of-almost-gallery.embarko.app/?exhibit=seed-01) |
-| 02 | **Weather for Unsent Letters** | Soft systems | [Open ↗](https://museum-of-almost-gallery.embarko.app/?exhibit=seed-02) |
-| 03 | **A Garden That Grows When Someone Listens** | Soft systems | [Open ↗](https://museum-of-almost-gallery.embarko.app/?exhibit=seed-03) |
-| 04 | **The Lost-and-Found for Shadows** | Odd utilities | [Open ↗](https://museum-of-almost-gallery.embarko.app/?exhibit=seed-04) |
-| 05 | **The Last Shop on the Way to Sleep** | Tiny worlds | [Open ↗](https://museum-of-almost-gallery.embarko.app/?exhibit=seed-05) |
-| 06 | **A Map of Places Where Time Goes Quiet** | Soft systems | [Open ↗](https://museum-of-almost-gallery.embarko.app/?exhibit=seed-06) |
-| 07 | **Moon for Someone Who Missed It** | Future myths | [Open ↗](https://museum-of-almost-gallery.embarko.app/?exhibit=seed-07) |
-| 08 | **A Pocket Forecast for Brave Beginnings** | Future myths | [Open ↗](https://museum-of-almost-gallery.embarko.app/?exhibit=seed-08) |
-| 09 | **A Listening Room with Permission** *(reimagining)* | Soft systems | [Open ↗](https://museum-of-almost-gallery.embarko.app/?exhibit=reimagined-listening-room) |
-| 10 | **A Robot That Follows the Sun** *(reimagining)* | Odd utilities | [Open ↗](https://museum-of-almost-gallery.embarko.app/?exhibit=reimagined-sun-tracking-robot) |
-| 11 | **A Neighborhood Cleaning Co-op** *(reimagining)* | Soft systems | [Open ↗](https://museum-of-almost-gallery.embarko.app/?exhibit=reimagined-neighborhood-coop) |
-| 12 | **The Neighborhood Mending Table** *(public source)* | Soft systems | [Open ↗](https://museum-of-almost-gallery.embarko.app/?exhibit=internet-mending-table) |
-| 13 | **The Cooler-Route Club** *(public source)* | Odd utilities | [Open ↗](https://museum-of-almost-gallery.embarko.app/?exhibit=internet-cooler-route) |
-| 14 | **The Garden That Drinks Twice** *(public source)* | Soft systems | [Open ↗](https://museum-of-almost-gallery.embarko.app/?exhibit=internet-graywater-garden) |
+1. **Explore the Gallery**
+   Browse **14 curated exhibits** across four wings (*Tiny worlds*, *Soft systems*, *Odd utilities*, and *Future myths*). Search instantly, filter by wing, and sort by featured, price, or newest.
 
-Source citations for exhibits 12–14 are linked inside each exhibit's expanded view and documented in [`research-notes.md`](research-notes.md).
+2. **Open & Read Full Stories**
+   Click any card (or press `Read more ↗`) to open an accessible detail modal with the full story, source citations where applicable, **← / → keyboard & button navigation**, and a **one-click link copy button** that shares a direct `?exhibit=<id>` URL.
+
+3. **Collect on Your Idea Shelf**
+   Save favorite sparks (or remove them directly inside the modal) to **My idea shelf** — a personal browser-local shelf with framed `4:3` thumbnails, one-click jump-to-exhibit, a **Clear shelf** link, and **Export / Import JSON** backup so you never lose your collection.
+
+4. **Remix Two Ideas Into Something New**
+   Pick any two exhibits in the **Remix Room** (or launch straight from your shelf with **Remix 2 from shelf →**). Every unique pair of the 14 seeded exhibits has a **pre-written museum remix edition** (`91` combinations in [`remixes.js`](remixes.js)) with a custom title, story, prompt, and dual-frame **diptych artwork**. Click **Add to gallery +** to hang it right on the main wall.
+
+5. **Offer an Almost of Your Own**
+   Use **Offer an idea** to publish a new exhibit directly into your local browser gallery. Write a title, story, and one-sentence core idea, and optionally **drag-and-drop your own image** (auto-compressed client-side to WebP/JPEG to fit cleanly in `localStorage`).
+
+---
+
+## Gallery Preview
+
+A look at the miniature diorama collection inside the museum — click any image to open that exhibit live:
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://museum-of-almost-gallery.embarko.app/?exhibit=seed-01"><img src="assets/images/future-memories.webp" alt="A Library That Lends You Your Future Memories" width="100%" /></a><br />
+      <sub><strong>01 · Future Memories</strong></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://museum-of-almost-gallery.embarko.app/?exhibit=seed-02"><img src="assets/images/weather-unsent-letters.webp" alt="Weather for Unsent Letters" width="100%" /></a><br />
+      <sub><strong>02 · Weather for Unsent Letters</strong></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://museum-of-almost-gallery.embarko.app/?exhibit=seed-03"><img src="assets/images/listening-garden.webp" alt="A Garden That Grows When Someone Listens" width="100%" /></a><br />
+      <sub><strong>03 · Listening Garden</strong></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://museum-of-almost-gallery.embarko.app/?exhibit=seed-04"><img src="assets/images/lost-and-found-shadows.webp" alt="The Lost-and-Found for Shadows" width="100%" /></a><br />
+      <sub><strong>04 · Lost-and-Found for Shadows</strong></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://museum-of-almost-gallery.embarko.app/?exhibit=seed-05"><img src="assets/images/last-shop-sleep.webp" alt="The Last Shop on the Way to Sleep" width="100%" /></a><br />
+      <sub><strong>05 · Last Shop on the Way to Sleep</strong></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://museum-of-almost-gallery.embarko.app/?exhibit=seed-06"><img src="assets/images/quiet-places-map.webp" alt="A Map of Places Where Time Goes Quiet" width="100%" /></a><br />
+      <sub><strong>06 · Map of Quiet Places</strong></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://museum-of-almost-gallery.embarko.app/?exhibit=seed-07"><img src="assets/images/moon-encore.webp" alt="Moon for Someone Who Missed It" width="100%" /></a><br />
+      <sub><strong>07 · Moon for Someone Who Missed It</strong></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://museum-of-almost-gallery.embarko.app/?exhibit=seed-08"><img src="assets/images/pocket-forecast.webp" alt="A Pocket Forecast for Brave Beginnings" width="100%" /></a><br />
+      <sub><strong>08 · Brave Beginnings Forecast</strong></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://museum-of-almost-gallery.embarko.app/?exhibit=reimagined-listening-room"><img src="assets/images/listening-room.webp" alt="A Listening Room with Permission" width="100%" /></a><br />
+      <sub><strong>09 · Listening Room</strong></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://museum-of-almost-gallery.embarko.app/?exhibit=reimagined-sun-tracking-robot"><img src="assets/images/sun-tracking-robot.webp" alt="A Robot That Follows the Sun" width="100%" /></a><br />
+      <sub><strong>10 · Sun-Following Robot</strong></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://museum-of-almost-gallery.embarko.app/?exhibit=reimagined-neighborhood-coop"><img src="assets/images/neighborhood-coop.webp" alt="A Neighborhood Cleaning Co-op" width="100%" /></a><br />
+      <sub><strong>11 · Cleaning Co-op</strong></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://museum-of-almost-gallery.embarko.app/?exhibit=internet-mending-table"><img src="assets/images/mending-table.webp" alt="The Neighborhood Mending Table" width="100%" /></a><br />
+      <sub><strong>12 · Mending Table</strong></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://museum-of-almost-gallery.embarko.app/?exhibit=internet-cooler-route"><img src="assets/images/cooler-route.webp" alt="The Cooler-Route Club" width="100%" /></a><br />
+      <sub><strong>13 · The Cooler-Route Club</strong></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://museum-of-almost-gallery.embarko.app/?exhibit=internet-graywater-garden"><img src="assets/images/graywater-garden.webp" alt="The Garden That Drinks Twice" width="100%" /></a><br />
+      <sub><strong>14 · The Garden That Drinks Twice</strong></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://museum-of-almost-gallery.embarko.app/"><img src="assets/images/hero-gallery.webp" alt="Museum of Almost Hero Diorama" width="100%" /></a><br />
+      <sub><strong>Hero · The Gallery Portal</strong></sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <sub>Source citations for exhibits 12–14 are linked inside each exhibit's expanded view and documented in <a href="research-notes.md"><code>research-notes.md</code></a>.</sub>
+</p>
 
 ---
 
