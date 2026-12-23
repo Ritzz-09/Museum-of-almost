@@ -442,7 +442,7 @@
     /* Give the museum a more authored, dimensional exhibition language. */
     .hero { background: radial-gradient(ellipse at 72% 50%, rgba(255,255,255,.62), transparent 50%); }
     .hero-art-frame { padding: 18px; background: linear-gradient(145deg,#fffefa,#e4ddcf 70%,#c9c0ae); border: 1px solid rgba(255,255,255,.92); box-shadow: 0 2px 0 rgba(255,255,255,.9), 0 10px 0 -4px #d9d1c2, 0 22px 0 -9px #b8ae9e, 0 48px 90px rgba(37,34,29,.28); }
-    .hero-art { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #d4c5ae; }
+    .hero-art { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #d4c5ae; }
     .hero-visual::before { width: 88%; left: 7%; top: 9%; border-color: rgba(80,102,245,.4); box-shadow: 0 0 0 22px rgba(80,102,245,.055), 0 0 0 48px rgba(80,102,245,.03); }
     .hero-visual::after { inset: 3% 2% -4%; background: radial-gradient(ellipse,rgba(43,49,93,.25),rgba(232,121,89,.1) 43%,transparent 73%); filter: blur(30px); }
     .art-tag { background: linear-gradient(145deg,#f08a69,#d95f47); box-shadow: 0 8px 0 -3px rgba(140,61,47,.25), 0 18px 34px rgba(164,75,56,.35); }
@@ -454,7 +454,7 @@
     .work-card:nth-child(5n + 1) .work-art-button { transform: perspective(1200px) rotateY(-1.5deg) rotateX(.5deg); }
     .work-card:nth-child(5n + 2) .work-art-button { transform: perspective(1200px) rotateY(2deg) rotateX(-.5deg); }
     .work-card:nth-child(5n + 3) .work-art-button { transform: perspective(1200px) rotateY(-1deg) rotateX(1deg); }
-    .detail-art img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 12px solid #fffefa; border-bottom-width: 24px; background: #e5dfd2; box-shadow: 0 14px 0 -5px #d9d1c2, 0 28px 48px rgba(25,26,25,.22); }
+    .detail-art img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border: 12px solid #fffefa; border-bottom-width: 24px; background: #e5dfd2; box-shadow: 0 14px 0 -5px #d9d1c2, 0 28px 48px rgba(25,26,25,.22); }
     .work-meta-top span:last-child { color: var(--blue-dark); }
     .gallery-note { max-width: 920px; padding-left: 13px; border-left: 2px solid var(--coral); }
     @media (max-width: 680px) {
@@ -854,7 +854,7 @@
         if (Array.isArray(work.remixImages) && work.remixImages.length === 2 && work.remixImages[0] && work.remixImages[1]) {
           return `<span class="diptych-art" role="img" aria-label="Diptych combining artwork for ${esc(work.title)}"><img src="${esc(work.remixImages[0])}" width="2496" height="1664" loading="lazy" decoding="async" alt=""><img src="${esc(work.remixImages[1])}" width="2496" height="1664" loading="lazy" decoding="async" alt=""><span class="diptych-seam" aria-hidden="true">✳</span></span>`;
         }
-        if (work.image) return `<img src="${esc(work.image)}" width="2496" height="1664" loading="lazy" decoding="async" alt="Three-dimensional museum miniature illustrating ${esc(work.title)}">`;
+        if (work.image) return `<img src="${esc(work.image)}" width="1200" height="800" loading="${large ? "eager" : "lazy"}" decoding="async" alt="Three-dimensional museum miniature illustrating ${esc(work.title)}">`;
         const p = palettes[Math.abs(Number(work.art) || 0) % palettes.length];
         const scenes = [
           `<circle cx="475" cy="96" r="57" fill="${p.light}"/><path d="M0 340c122-78 215-40 307-3 92 38 183 33 293-9v112H0Z" fill="${p.mid}"/><path d="M154 336V178a146 146 0 0 1 292 0v158Z" fill="${p.dark}"/><path d="M196 336V181a104 104 0 0 1 208 0v155Z" fill="${p.bg}"/><path d="M228 213h144v16H228zm0 39h144v16H228zm0 39h144v16H228Z" fill="${p.accent}"/><path d="M64 376c80-33 138-31 205 4m53-3c76-39 128-28 205 3" fill="none" stroke="${p.dark}" stroke-width="7" stroke-linecap="round"/>`,

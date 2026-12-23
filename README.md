@@ -65,6 +65,29 @@ Instead of a loud marketplace or a feed chasing trends, the site is staged like 
 
 ---
 
+## Screenshots
+
+### Hero & Opening Collection
+![The Museum of Almost hero section](docs/screenshots/hero.png)
+
+### Gallery Grid & Filters
+![The Museum of Almost gallery grid](docs/screenshots/gallery.png)
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/exhibit-detail.png" alt="Exhibit detail modal" width="100%" /><br />
+      <sub><strong>Exhibit Detail Modal</strong> · with link share, ← / → navigation & full story</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/remix-room.png" alt="The Remix Room" width="100%" /><br />
+      <sub><strong>The Remix Room</strong> · combine any two sparks into a diptych edition</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## Gallery Preview
 
 A look at the miniature diorama collection inside the museum — click any image to open that exhibit live:
