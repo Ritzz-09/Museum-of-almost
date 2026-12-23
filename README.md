@@ -92,11 +92,21 @@ Instead of a loud marketplace or a feed chasing trends, the site is staged like 
   <tr>
     <td align="center" width="50%">
       <img src="docs/screenshots/exhibit-detail.png" alt="Exhibit detail modal" width="100%" /><br />
-      <sub><strong>Exhibit Detail Modal</strong> · with link share, ← / → navigation & full story</sub>
+      <sub><strong>Exhibit Detail Modal</strong> · link share, ← / → navigation & full story</sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/screenshots/remix-room.png" alt="The Remix Room" width="100%" /><br />
-      <sub><strong>The Remix Room</strong> · combine any two sparks into a diptych edition</sub>
+      <img src="docs/screenshots/remix-room.png" alt="The Remix Room with live diptych preview" width="100%" /><br />
+      <sub><strong>The Remix Room</strong> · live dual-frame diptych edition & prompt</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/idea-shelf.png" alt="My idea shelf modal" width="100%" /><br />
+      <sub><strong>My Idea Shelf</strong> · framed thumbnails, Remix shortcut & JSON backup</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/offer-an-idea.png" alt="Offer an idea submission form" width="100%" /><br />
+      <sub><strong>Offer an Idea</strong> · submit locally with optional drag-and-drop visual upload</sub>
     </td>
   </tr>
 </table>
