@@ -307,6 +307,14 @@
     .toast.visible { opacity: 1; transform: none; }
     .toast strong { color: #f69b7f; }
     .noscript { margin: 18px auto; padding: 16px; max-width: 800px; border: 1px solid var(--rule); font-size: 12px; }
+    .hero-watermark { position: absolute; z-index: 0; top: clamp(26px, 5vw, 56px); left: 50%; transform: translateX(-50%); margin: 0; font: 700 clamp(110px, 21vw, 300px)/.82 var(--serif); letter-spacing: -.06em; color: rgba(80,102,245,.075); white-space: nowrap; pointer-events: none; user-select: none; }
+    .hero-watermark span { color: rgba(232,138,104,.22); }
+    .hero-grid { position: relative; z-index: 1; }
+    .surprise-pill { position: fixed; z-index: 35; left: 22px; bottom: 22px; display: inline-flex; align-items: center; gap: 9px; padding: 11px 16px; border: 1px solid rgba(25,26,25,.18); border-radius: 999px; background: rgba(255,253,248,.94); color: var(--ink); box-shadow: 0 12px 30px rgba(25,26,25,.14); backdrop-filter: blur(8px); cursor: pointer; font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease; }
+    .surprise-pill:hover { background: var(--blue); border-color: var(--blue); color: #fff; transform: translateY(-2px); }
+    .surprise-pill .spark { color: var(--coral); font-size: 13px; line-height: 1; }
+    .surprise-pill:hover .spark { color: #fff; }
+    @media (max-width: 680px) { .surprise-pill { left: 14px; bottom: 14px; padding: 9px 13px; font-size: 9px; } }
 
     @media (min-width: 1500px) { .hero::after { right: calc((100vw - var(--max))/2 - 240px); } }
     @media (max-width: 900px) {
@@ -578,6 +586,7 @@
 
   <main id="main">
     <section class="hero shell" id="top" aria-labelledby="heroTitle">
+      <div class="hero-watermark" aria-hidden="true">ALMOST<span>.</span></div>
       <div class="hero-grid">
         <div class="hero-copy">
           <div class="hero-kicker eyebrow"><span class="line"></span> An idea-art gallery · Issue No. 01</div>
@@ -768,6 +777,7 @@
     <div class="shelf-wrap"><h2 id="shelfTitle">Your idea shelf</h2><p>These are demo saves in this browser only. Nothing was bought, and all idea rights stay with their creators.</p><div id="shelfRemixBar"></div><div class="shelf-list" id="shelfList"></div><div class="shelf-backup"><span>Saved locally in this browser only.</span><div class="shelf-backup-actions"><button class="shelf-backup-btn" id="exportMuseumBtn" type="button">Export JSON</button><button class="shelf-backup-btn" id="importMuseumBtn" type="button">Import JSON</button><input id="importMuseumInput" type="file" accept="application/json,.json" hidden></div></div></div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="surprise-pill" id="surpriseBtn" type="button" aria-label="Open a random exhibit"><span class="spark" aria-hidden="true">✳</span> Surprise me</button>
 
   <script src="/remixes.js"></script>
   <script>
@@ -1128,6 +1138,13 @@
       $("#remixButton").addEventListener("click", mix);
       $("#remixAgain").addEventListener("click", mix);
       $("#remixAddGallery").addEventListener("click", addRemixToGallery);
+      $("#surpriseBtn").addEventListener("click", () => {
+        const works = allWorks();
+        if (!works.length) return;
+        const pool = works.length > 1 ? works.filter(w => w.id !== state.currentDetailId) : works;
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        showDetail(pick.id);
+      });
       $("#exportMuseumBtn").addEventListener("click", () => {
         const payload = JSON.stringify({ app: "museum-of-almost", version: 1, exportedAt: new Date().toISOString(), created: state.created, collected: state.collected }, null, 2);
         const blob = new Blob([payload], { type: "application/json" });
