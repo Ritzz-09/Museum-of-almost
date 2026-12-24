@@ -722,6 +722,33 @@
       .hero-stage-3d, .coverflow-card, .work-card, .remix-ing-card, .remix-ing-spark, .stat-tile { transition: none !important; transform: none !important; }
       .work-card.reveal-pending { opacity: 1; }
     }
+    /* === Full-Viewport Three.js WebGL 3D Atrium === */
+    .webgl-hero { position: relative; width: 100%; height: calc(100vh - 68px); min-height: 600px; max-height: 920px; overflow: hidden; background: radial-gradient(circle at 50% 42%, #181e3f 0%, #0a0c18 60%, #06070f 100%); }
+    body:not(.after-hours) .webgl-hero { background: radial-gradient(circle at 50% 40%, #e7eafc 0%, #f3f0e8 66%, #e7e1d4 100%); }
+    #threeGallery { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+    #threeGallery:active { cursor: grabbing; }
+    .webgl-overlay { position: relative; z-index: 5; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(22px, 3.2vw, 38px) var(--pad) clamp(84px, 10vw, 108px); pointer-events: none; max-width: var(--max); margin: 0 auto; }
+    .webgl-top-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 9px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: rgba(243,240,232,.66); }
+    body:not(.after-hours) .webgl-top-meta { color: var(--muted); }
+    .webgl-top-badge { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(15,18,34,.55); backdrop-filter: blur(10px); color: #f3f0e8; }
+    body:not(.after-hours) .webgl-top-badge { background: rgba(255,253,248,.78); border-color: rgba(25,26,25,.14); color: var(--ink); }
+    .webgl-top-badge i { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 10px #4ade80; }
+    .webgl-center-copy { text-align: center; max-width: 780px; margin: 0 auto; padding: 22px 30px; border-radius: 24px; background: radial-gradient(ellipse at center, rgba(7,9,20,.72) 0%, rgba(7,9,20,.38) 58%, transparent 80%); pointer-events: none; }
+    body:not(.after-hours) .webgl-center-copy { background: radial-gradient(ellipse at center, rgba(243,240,232,.84) 0%, rgba(243,240,232,.48) 58%, transparent 80%); }
+    .webgl-center-copy h1 { margin: 0; font: 400 clamp(44px, 7.6vw, 104px)/.92 var(--serif); letter-spacing: -.05em; color: #f6f3eb; text-shadow: 0 10px 48px rgba(0,0,0,.45); }
+    body:not(.after-hours) .webgl-center-copy h1 { color: var(--ink); text-shadow: 0 6px 28px rgba(243,240,232,.9); }
+    .webgl-center-copy h1 em { color: #7e90ff; }
+    body:not(.after-hours) .webgl-center-copy h1 em { color: var(--blue); }
+    .webgl-center-copy p { max-width: 490px; margin: 14px auto 0; color: rgba(243,240,232,.78); font-size: 14px; line-height: 1.6; text-shadow: 0 2px 16px rgba(0,0,0,.6); }
+    body:not(.after-hours) .webgl-center-copy p { color: var(--ink-soft); text-shadow: none; }
+    .webgl-actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 22px; pointer-events: auto; }
+    .webgl-glass-link { padding: 13px 20px; border: 1px solid rgba(255,255,255,.26); border-radius: 2px; background: rgba(15,18,34,.45); backdrop-filter: blur(10px); color: #f3f0e8; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; transition: background .2s, border-color .2s; }
+    .webgl-glass-link:hover { background: rgba(255,255,255,.14); border-color: #fff; }
+    body:not(.after-hours) .webgl-glass-link { background: rgba(255,253,248,.82); border-color: rgba(25,26,25,.2); color: var(--ink); }
+    .webgl-hover-pill { position: fixed; z-index: 42; left: 50%; top: 92px; transform: translateX(-50%) translateY(-8px); padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(126,144,255,.55); background: rgba(12,15,28,.88); backdrop-filter: blur(12px); color: #f3f0e8; font-size: 11px; font-weight: 700; letter-spacing: .04em; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; white-space: nowrap; }
+    .webgl-hover-pill.is-visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .webgl-hover-pill span { color: #8c9cff; margin-right: 8px; font-size: 9px; text-transform: uppercase; letter-spacing: .12em; }
+    @media (max-width: 680px) { .webgl-hero { height: 82vh; min-height: 520px; } .webgl-top-meta { font-size: 8px; } }
   </style>
 </head>
 <body>
@@ -755,34 +782,23 @@
   </header>
 
   <main id="main">
-    <section class="hero-stage-section" id="top" aria-labelledby="heroTitle">
-      <canvas class="hero-motes" id="heroMotes" aria-hidden="true"></canvas>
-      <div class="hero-meta-strip">
-        <span>Unfinished ideas. Second lives.</span>
-        <span>14 Exhibits · 91 Remix Editions</span>
-      </div>
-      <div class="hero-stage">
-        <div class="hero-stage-3d" id="heroStage3d">
-          <div class="hero-side-card hero-side-left" aria-hidden="true">
-            <img src="assets/images/future-memories.webp" width="1200" height="800" alt="">
-          </div>
-          <div class="hero-mega-word" aria-hidden="true">ALMOST<span class="dot">.</span></div>
-          <div class="hero-center-frame" id="heroCenterFrame">
-            <img src="assets/images/hero-gallery.webp" width="2496" height="1664" fetchpriority="high" alt="A miniature after-hours gallery diorama with a cobalt portal opening into an impossible garden">
-          </div>
-          <div class="hero-side-card hero-side-right" aria-hidden="true">
-            <img src="assets/images/weather-unsent-letters.webp" width="1200" height="800" alt="">
-          </div>
-          <div class="hero-sticker" aria-hidden="true"><span class="spark">✳</span><span>Fresh<br>Ideas</span></div>
+    <section class="webgl-hero" id="top" aria-labelledby="heroTitle">
+      <canvas id="threeGallery" aria-label="Interactive 3D orbiting museum gallery — drag to orbit, click any floating exhibit to open"></canvas>
+      <div class="webgl-hover-pill" id="webglHoverPill"><span>Exhibit</span><strong id="webglHoverTitle"></strong></div>
+      <div class="webgl-overlay">
+        <div class="webgl-top-meta">
+          <span class="webgl-top-badge"><i></i> Live WebGL 3D Atrium</span>
+          <span>Drag to orbit · Click any floating exhibit</span>
         </div>
-      </div>
-      <div class="hero-bottom-bar">
-        <h1 id="heroTitle">Ideas with <em>afterlives.</em></h1>
-        <p>Explore 14 handcrafted miniature exhibits. Save a spark, merge any two into a remix edition, or hang your own on the wall.</p>
-        <div class="hero-cta">
-          <a class="button-primary" href="#gallery">Enter the gallery <span class="arrow" aria-hidden="true">↘</span></a>
-          <a class="text-link" href="#remix">Mix two ideas <span aria-hidden="true">↗</span></a>
+        <div class="webgl-center-copy">
+          <h1 id="heroTitle">Ideas with <em>afterlives.</em></h1>
+          <p>Step inside an interactive 3D orbit of 14 handcrafted dioramas. Click any floating monolith, remix two sparks into one, or hang your own.</p>
+          <div class="webgl-actions">
+            <a class="button-primary" href="#gallery">Explore the wall <span class="arrow" aria-hidden="true">↘</span></a>
+            <a class="webgl-glass-link" href="#remix">Open Remix Lab ↗</a>
+          </div>
         </div>
+        <div aria-hidden="true" style="height:10px"></div>
       </div>
     </section>
 
@@ -996,6 +1012,7 @@
   <button class="surprise-pill" id="surpriseBtn" type="button" aria-label="Open a random exhibit"><span class="spark" aria-hidden="true">✳</span> Surprise me</button>
   <button class="shelf-float-pill" type="button" data-open-shelf aria-label="Open my idea shelf">My idea shelf <span class="count-badge" id="shelfFloatCount">0</span></button>
 
+  <script src="/assets/three.min.js"></script>
   <script src="/remixes.js"></script>
   <script>
     (() => {
@@ -1526,7 +1543,10 @@
           themeBtn.setAttribute("aria-label", dark ? "Switch to daylight gallery mode" : "Switch to after-hours dark gallery mode");
         }
       }
-      try { applyTheme(localStorage.getItem(THEME_KEY) === "dark"); } catch {}
+      try {
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        applyTheme(savedTheme === null ? true : savedTheme === "dark");
+      } catch { applyTheme(true); }
       if (themeBtn) {
         themeBtn.addEventListener("click", () => {
           const next = !document.body.classList.contains("after-hours");
@@ -1823,6 +1843,229 @@
           else openCmd();
         }
       });
+
+      /* === 13. Real-Time Three.js WebGL 3D Gallery Atrium === */
+      const threeCanvas = $("#threeGallery");
+      if (threeCanvas && window.THREE) {
+        try {
+          const renderer = new THREE.WebGLRenderer({ canvas: threeCanvas, antialias: true, alpha: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 120);
+          camera.position.set(0, 1.35, 11.8);
+
+          // Dramatic museum lighting
+          const ambient = new THREE.AmbientLight(0xffffff, 0.72);
+          scene.add(ambient);
+          const keyLight = new THREE.PointLight(0x6e82ff, 2.2, 42);
+          keyLight.position.set(6, 7, 8);
+          scene.add(keyLight);
+          const rimLight = new THREE.PointLight(0xff8563, 1.7, 36);
+          rimLight.position.set(-7, -2, -5);
+          scene.add(rimLight);
+          const coreLight = new THREE.PointLight(0x5066f5, 2.5, 22);
+          coreLight.position.set(0, 0.5, 0);
+          scene.add(coreLight);
+
+          // Central glowing sculpture core + 3 orbital rings
+          const coreGroup = new THREE.Group();
+          const coreGeo = new THREE.IcosahedronGeometry(1.15, 0);
+          const coreMat = new THREE.MeshStandardMaterial({ color: 0x5066f5, emissive: 0x2c3dd4, emissiveIntensity: 0.75, roughness: 0.22, metalness: 0.85, wireframe: false });
+          const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+          coreGroup.add(coreMesh);
+          const wireMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(1.38, 1), new THREE.MeshBasicMaterial({ color: 0x8ea0ff, wireframe: true, transparent: true, opacity: 0.26 }));
+          coreGroup.add(wireMesh);
+
+          const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.032, 16, 100), new THREE.MeshBasicMaterial({ color: 0x7e90ff, transparent: true, opacity: 0.65 }));
+          ring1.rotation.x = Math.PI * 0.42;
+          coreGroup.add(ring1);
+          const ring2 = new THREE.Mesh(new THREE.TorusGeometry(3.05, 0.022, 16, 100), new THREE.MeshBasicMaterial({ color: 0xe88a68, transparent: true, opacity: 0.55 }));
+          ring2.rotation.set(Math.PI * 0.22, Math.PI * 0.35, 0);
+          coreGroup.add(ring2);
+          const ring3 = new THREE.Mesh(new THREE.TorusGeometry(3.85, 0.014, 12, 100), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.2 }));
+          ring3.rotation.x = Math.PI * 0.5;
+          coreGroup.add(ring3);
+          scene.add(coreGroup);
+
+          // Luminous 3D starfield / gallery dust constellation
+          const pCount = 720;
+          const pPos = new Float32Array(pCount * 3);
+          for (let i = 0; i < pCount; i++) {
+            const rad = 5.5 + Math.random() * 19;
+            const theta = Math.random() * Math.PI * 2;
+            const phi = (Math.random() - 0.5) * Math.PI * 0.85;
+            pPos[i * 3] = Math.cos(theta) * Math.cos(phi) * rad;
+            pPos[i * 3 + 1] = Math.sin(phi) * rad * 0.65;
+            pPos[i * 3 + 2] = Math.sin(theta) * Math.cos(phi) * rad;
+          }
+          const pGeo = new THREE.BufferGeometry();
+          pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+          const pMat = new THREE.PointsMaterial({ color: 0x9fb0ff, size: 0.065, transparent: true, opacity: 0.72 });
+          const stars = new THREE.Points(pGeo, pMat);
+          scene.add(stars);
+
+          // Orbiting ring of ALL 14 REAL exhibit monoliths
+          const ringGroup = new THREE.Group();
+          scene.add(ringGroup);
+          const loader = new THREE.TextureLoader();
+          const hitMeshes = [];
+          const exhibits3d = seedWorks.slice(0, 14);
+          const orbitRadius = 7.4;
+
+          exhibits3d.forEach((work, idx) => {
+            const angle = (idx / exhibits3d.length) * Math.PI * 2;
+            const holder = new THREE.Group();
+            const yWave = Math.sin(idx * 1.4) * 1.15;
+            holder.position.set(Math.cos(angle) * orbitRadius, yWave, Math.sin(angle) * orbitRadius);
+            holder.lookAt(0, yWave, 0);
+            holder.rotateY(Math.PI);
+
+            // Brushed frame monolith
+            const frame = new THREE.Mesh(
+              new THREE.BoxGeometry(2.52, 1.72, 0.12),
+              new THREE.MeshStandardMaterial({ color: 0x1b2034, roughness: 0.35, metalness: 0.65, emissive: 0x0b0f22, emissiveIntensity: 0.45 })
+            );
+            holder.add(frame);
+
+            // Exhibit diorama texture front plane
+            const tex = loader.load(work.image);
+            const artMat = new THREE.MeshBasicMaterial({ map: tex });
+            const front = new THREE.Mesh(new THREE.PlaneGeometry(2.34, 1.56), artMat);
+            front.position.z = 0.066;
+            front.userData = { workId: work.id, title: work.title, baseFrame: frame };
+            holder.add(front);
+            hitMeshes.push(front);
+
+            // Matching back side so orbiting behind still shows crisp artwork
+            const back = new THREE.Mesh(new THREE.PlaneGeometry(2.34, 1.56), artMat);
+            back.position.z = -0.066;
+            back.rotation.y = Math.PI;
+            back.userData = { workId: work.id, title: work.title, baseFrame: frame };
+            holder.add(back);
+            hitMeshes.push(back);
+
+            holder.userData = { baseY: yWave, phase: idx * 0.7 };
+            ringGroup.add(holder);
+          });
+
+          // Subtle reflective floor grid ring
+          const floor = new THREE.Mesh(
+            new THREE.RingGeometry(4.2, 11.5, 96),
+            new THREE.MeshBasicMaterial({ color: 0x5066f5, transparent: true, opacity: 0.08, side: THREE.DoubleSide })
+          );
+          floor.rotation.x = Math.PI / 2;
+          floor.position.y = -3.1;
+          scene.add(floor);
+
+          function sizeScene() {
+            const r = threeCanvas.parentElement.getBoundingClientRect();
+            const w = Math.max(1, r.width), h = Math.max(1, r.height);
+            renderer.setSize(w, h, false);
+            camera.aspect = w / h;
+            camera.position.z = w < 680 ? 15.2 : 11.8;
+            camera.updateProjectionMatrix();
+          }
+          sizeScene();
+          window.addEventListener("resize", sizeScene, { passive: true });
+
+          // Interactive orbit drag + hover raycast + click to open exhibit
+          let targetRotY = 0, currentRotY = 0, velY = 0.0014;
+          let dragging = false, moved = false, lastX = 0;
+          let pointerX = 0, pointerY = 0;
+          const mouse = new THREE.Vector2(-9, -9);
+          const raycaster = new THREE.Raycaster();
+          const hoverPill = $("#webglHoverPill"), hoverTitle = $("#webglHoverTitle");
+          let hoveredId = null;
+
+          threeCanvas.addEventListener("pointerdown", e => {
+            dragging = true; moved = false; lastX = e.clientX;
+          });
+          window.addEventListener("pointermove", e => {
+            const rect = threeCanvas.getBoundingClientRect();
+            mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+            pointerX = mouse.x; pointerY = mouse.y;
+            if (dragging) {
+              const dx = e.clientX - lastX;
+              if (Math.abs(dx) > 3) moved = true;
+              lastX = e.clientX;
+              velY = dx * 0.0042;
+              targetRotY += velY;
+            }
+          }, { passive: true });
+          window.addEventListener("pointerup", () => { dragging = false; });
+          threeCanvas.addEventListener("click", () => {
+            if (moved) return;
+            raycaster.setFromCamera(mouse, camera);
+            const hits = raycaster.intersectObjects(hitMeshes, false);
+            if (hits.length) {
+              const { workId } = hits[0].object.userData;
+              if (workId) { playChime(659, 0.28); showDetail(workId); }
+            }
+          });
+
+          const clock = new THREE.Clock();
+          const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          function animate() {
+            requestAnimationFrame(animate);
+            const t = clock.getElapsedTime();
+            if (!dragging) {
+              targetRotY += reduced ? 0 : 0.0018;
+              targetRotY += velY;
+              velY *= 0.94;
+            }
+            currentRotY += (targetRotY - currentRotY) * 0.085;
+            ringGroup.rotation.y = currentRotY;
+
+            // Gentle hover bobbing on each floating exhibit
+            ringGroup.children.forEach(holder => {
+              holder.position.y = holder.userData.baseY + Math.sin(t * 1.15 + holder.userData.phase) * 0.22;
+            });
+
+            // Core sculpture & orbital rings animation
+            coreMesh.rotation.y = t * 0.42;
+            coreMesh.rotation.x = t * 0.22;
+            wireMesh.rotation.y = -t * 0.25;
+            ring1.rotation.z = t * 0.35;
+            ring2.rotation.y = t * 0.28;
+            ring3.rotation.z = -t * 0.12;
+            stars.rotation.y = t * 0.025;
+
+            // Subtle camera mouse follow
+            camera.position.x += (pointerX * 1.25 - camera.position.x) * 0.04;
+            camera.position.y += (1.35 + pointerY * 0.75 - camera.position.y) * 0.04;
+            camera.lookAt(0, 0.1, 0);
+
+            // Raycast hover feedback
+            raycaster.setFromCamera(mouse, camera);
+            const hits = raycaster.intersectObjects(hitMeshes, false);
+            if (hits.length && pointerY > -0.95 && pointerY < 0.95) {
+              const info = hits[0].object.userData;
+              if (hoveredId !== info.workId) {
+                hoveredId = info.workId;
+                if (hoverTitle) hoverTitle.textContent = info.title;
+                if (hoverPill) hoverPill.classList.add("is-visible");
+                threeCanvas.style.cursor = "pointer";
+              }
+            } else if (hoveredId !== null) {
+              hoveredId = null;
+              if (hoverPill) hoverPill.classList.remove("is-visible");
+              threeCanvas.style.cursor = dragging ? "grabbing" : "grab";
+            }
+
+            // Sync subtle light tint with dark/light mode
+            const isDark = document.body.classList.contains("after-hours");
+            pMat.color.setHex(isDark ? 0x9fb0ff : 0x5066f5);
+            pMat.opacity = isDark ? 0.72 : 0.38;
+            floor.material.opacity = isDark ? 0.09 : 0.05;
+
+            renderer.render(scene, camera);
+          }
+          animate();
+        } catch (err) {
+          console.warn("WebGL gallery unavailable:", err);
+        }
+      }
     })();
   </script>
 </body>
