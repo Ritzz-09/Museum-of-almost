@@ -82,8 +82,22 @@ Instead of a loud marketplace or a feed chasing trends, the site is staged like 
 
 ## Screenshots
 
-### Hero & Opening Collection
-![The Museum of Almost hero section](docs/screenshots/hero.png)
+### Hero Showcase (Daylight & After-Hours Dark Mode)
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/hero.png" alt="Bold layered ALMOST. hero showcase" width="100%" /><br />
+      <sub><strong>3D Daylight Hero</strong> · interactive parallax & floating corner pills</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/3d-after-hours.png" alt="After-hours dark gallery mode" width="100%" /><br />
+      <sub><strong>After-Hours Dark Mode</strong> · toggleable midnight gallery lighting</sub>
+    </td>
+  </tr>
+</table>
+
+### 3D Coverflow Spotlight
+![Interactive 3D coverflow spotlight](docs/screenshots/3d-coverflow.png)
 
 ### Gallery Grid & Filters
 ![The Museum of Almost gallery grid](docs/screenshots/gallery.png)

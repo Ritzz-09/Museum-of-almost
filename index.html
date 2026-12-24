@@ -658,9 +658,21 @@
     .remix-ing-spark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: var(--blue); color: #fff; font-size: 16px; box-shadow: 0 0 28px rgba(80,102,245,.65); transition: transform .42s ease; }
     .remix-3d-stage.is-mixing .remix-ing-spark { transform: rotate(180deg) scale(1.25); background: var(--coral); }
     .remix-ing-label { display: block; margin-top: 6px; font-size: 9px; color: #c7c5bb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* === Finishing Makeover: Hero Motes, Manifesto Stats & 3D Offer Card === */
+    .hero-motes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: .75; }
+    .manifesto-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--rule); }
+    .stat-tile { padding: 14px 16px; border: 1px solid rgba(25,26,25,.1); background: rgba(255,253,248,.68); transition: transform .25s ease, border-color .25s ease; }
+    .stat-tile:hover { transform: translateY(-3px); border-color: rgba(80,102,245,.45); }
+    .stat-num { display: block; font: 700 clamp(28px, 3vw, 38px)/1 var(--serif); color: var(--blue); letter-spacing: -.03em; }
+    .stat-label { display: block; margin-top: 6px; font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    body.after-hours .stat-tile { background: rgba(28,32,44,.75); border-color: rgba(243,240,232,.12); }
+    .offer-card { position: relative; overflow: hidden; border: 1px solid rgba(80,102,245,.18); box-shadow: 0 28px 64px rgba(25,26,25,.09); }
+    .offer-card::after { content: "✳"; position: absolute; right: 26px; top: -28px; font-size: 160px; color: rgba(80,102,245,.08); pointer-events: none; line-height: 1; }
+    .offer-card > * { position: relative; z-index: 1; }
+    @media (max-width: 680px) { .manifesto-stats { grid-template-columns: 1fr; gap: 10px; } }
     @media (prefers-reduced-motion: reduce) {
       .hero-sticker { animation: none; }
-      .hero-stage-3d, .coverflow-card, .work-card, .remix-ing-card, .remix-ing-spark { transition: none !important; transform: none !important; }
+      .hero-stage-3d, .coverflow-card, .work-card, .remix-ing-card, .remix-ing-spark, .stat-tile { transition: none !important; transform: none !important; }
       .work-card.reveal-pending { opacity: 1; }
     }
   </style>
@@ -689,6 +701,7 @@
 
   <main id="main">
     <section class="hero-stage-section" id="top" aria-labelledby="heroTitle">
+      <canvas class="hero-motes" id="heroMotes" aria-hidden="true"></canvas>
       <div class="hero-meta-strip">
         <span>Unfinished ideas. Second lives.</span>
         <span>14 Exhibits · 91 Remix Editions</span>
@@ -844,6 +857,11 @@
         <h2 id="manifestoTitle">Not every idea needs to be <em>finished.</em></h2>
         <p>Some ideas are doorways. Some are tiny rebellions against the ordinary. Here, they get to be seen before they become plans, products or anything else at all.</p>
         <p class="legal-note">This is a creative demo, not a real marketplace. Display prices are pretend; collecting does not cost money, assign ownership or grant rights. New exhibits live only in this browser.</p>
+        <div class="manifesto-stats" aria-label="Museum collection numbers">
+          <div class="stat-tile"><span class="stat-num" id="statExhibits">14</span><span class="stat-label">Curated exhibits</span></div>
+          <div class="stat-tile"><span class="stat-num">91</span><span class="stat-label">Remix editions</span></div>
+          <div class="stat-tile"><span class="stat-num">0</span><span class="stat-label">Servers or signups</span></div>
+        </div>
       </div>
     </section>
 
@@ -1575,6 +1593,47 @@
           new MutationObserver(observeCards).observe(gridEl, { childList: true });
         }
       }
+
+      // 7. Ambient floating gallery motes canvas in Hero
+      const moteCanvas = $("#heroMotes");
+      if (moteCanvas && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const ctx = moteCanvas.getContext("2d");
+        let w = 0, h = 0;
+        const resize = () => {
+          const r = moteCanvas.parentElement.getBoundingClientRect();
+          w = moteCanvas.width = Math.max(1, Math.floor(r.width));
+          h = moteCanvas.height = Math.max(1, Math.floor(r.height));
+        };
+        resize();
+        window.addEventListener("resize", resize, { passive: true });
+        const colors = ["rgba(80,102,245,0.28)", "rgba(232,138,104,0.28)", "rgba(80,102,245,0.14)"];
+        const motes = Array.from({ length: 28 }, (_, i) => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 1.8 + Math.random() * 3.4,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: -0.12 - Math.random() * 0.24,
+          c: colors[i % colors.length]
+        }));
+        const tick = () => {
+          ctx.clearRect(0, 0, w, h);
+          for (const m of motes) {
+            m.x += m.vx; m.y += m.vy;
+            if (m.y < -10) { m.y = h + 10; m.x = Math.random() * w; }
+            if (m.x < -10) m.x = w + 10;
+            if (m.x > w + 10) m.x = -10;
+            ctx.beginPath();
+            ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+            ctx.fillStyle = m.c;
+            ctx.fill();
+          }
+          requestAnimationFrame(tick);
+        };
+        tick();
+      }
+      // Keep exhibit stat synced with custom/remixed additions
+      const statEx = $("#statExhibits");
+      if (statEx) statEx.textContent = String(allWorks().length);
     })();
   </script>
 </body>
