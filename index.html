@@ -581,12 +581,92 @@
       .work-title { font-size: clamp(20px, 4vw, 25px); }
       .work-summary { font-size: 12px; }
     }
+    /* === 3D Interactive Museum Upgrade === */
+    .scroll-progress { position: fixed; z-index: 60; top: 0; left: 0; height: 2px; width: 0%; background: linear-gradient(90deg, var(--blue), var(--coral)); pointer-events: none; transition: width .08s linear; }
+    .theme-toggle { display: inline-grid; width: 34px; height: 34px; padding: 0; place-items: center; border: 1px solid rgba(25,26,25,.2); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
+    .theme-toggle:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); transform: rotate(15deg); }
+    .theme-toggle svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+
+    /* After-Hours Dark Gallery Theme */
+    body.after-hours { --paper: #11131a; --paper-2: #191c26; --white: #1c202c; --ink: #f3f0e8; --ink-soft: #c5c4bc; --muted: #9394a1; --rule: rgba(243,240,232,.14); --blue-dark: #7587ff; background: radial-gradient(circle at 75% 18%, rgba(80,102,245,.16), transparent 44%), radial-gradient(circle at 12% 82%, rgba(232,138,104,.1), transparent 40%), #11131a; color: var(--ink); }
+    body.after-hours .site-header { background: rgba(17,19,26,.88); border-bottom-color: rgba(243,240,232,.12); }
+    body.after-hours .work-card-body, body.after-hours .shelf-item { background: rgba(28,32,44,.86); border-color: rgba(243,240,232,.12); }
+    body.after-hours .hero-center-frame, body.after-hours .hero-side-card, body.after-hours .coverflow-card { background: #1e2230; border-color: rgba(243,240,232,.14); box-shadow: 0 36px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(80,102,245,.15); }
+    body.after-hours .detail-art img { border-color: #1e2230; box-shadow: 0 28px 60px rgba(0,0,0,.55); }
+    body.after-hours .dialog-nav-btn, body.after-hours .dialog-close { background: rgba(28,32,44,.85); border-color: rgba(243,240,232,.2); color: var(--ink); }
+    body.after-hours .dialog-head { background: rgba(17,19,26,.95); }
+    body.after-hours .offer-card { background: #1b2038; }
+    body.after-hours .offer-card p, body.after-hours .offer-disclaimer { color: #b6bad6; }
+    body.after-hours .detail-story { color: #d5d3ca; }
+    body.after-hours .field input, body.after-hours .field select, body.after-hours .field textarea { background: #181b26; color: var(--ink); border-color: rgba(243,240,232,.16); }
+    body.after-hours .visual-upload { background: rgba(28,32,44,.6); }
+    body.after-hours .surprise-pill { background: rgba(28,32,44,.94); border-color: rgba(243,240,232,.22); color: var(--ink); }
+    body.after-hours .filter-button { color: var(--ink); border-color: rgba(243,240,232,.24); }
+    body.after-hours .filter-button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+    body.after-hours .theme-toggle { border-color: rgba(243,240,232,.26); color: var(--ink); }
+    body.after-hours .theme-toggle:hover { background: var(--paper); color: var(--ink); }
+    body.after-hours .theme-toggle:hover { background: #f3f0e8; border-color: #f3f0e8; color: #11131a; }
+
+    /* True 3D Hero Stage */
+    .hero-stage { perspective: 1400px; transform-style: preserve-3d; }
+    .hero-stage-3d { position: relative; display: grid; place-items: center; width: 100%; min-height: clamp(320px, 44vw, 520px); transform-style: preserve-3d; transform: rotateX(var(--hero-rx, 0deg)) rotateY(var(--hero-ry, 0deg)); transition: transform .22s ease-out; }
+    .hero-mega-word { transform: translateZ(-40px); }
+    .hero-side-left { transform: translateY(-50%) rotate(-9deg) translateZ(26px); }
+    .hero-side-right { transform: translateY(-50%) rotate(8deg) translateZ(26px); }
+    .hero-center-frame { transform: rotate(-1.6deg) translateZ(72px); transform-style: preserve-3d; overflow: hidden; }
+    .hero-center-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 35%), rgba(255,255,255,.34), transparent 56%); opacity: .65; mix-blend-mode: screen; transition: opacity .25s ease; }
+    .hero-center-frame:hover { transform: rotate(0deg) translateZ(92px) scale(1.03); }
+    .hero-sticker { transform: rotate(10deg) translateZ(110px); animation: sticker-bob 4.6s ease-in-out infinite; }
+    @keyframes sticker-bob { 0%, 100% { transform: rotate(10deg) translateZ(110px) translateY(0); } 50% { transform: rotate(6deg) translateZ(118px) translateY(-7px); } }
+
+    /* 3D Coverflow Gallery Carousel */
+    .coverflow-section { margin: 28px 0 42px; padding: clamp(22px, 3vw, 34px) 0 26px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); overflow: hidden; }
+    .coverflow-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .coverflow-head .micro { color: var(--muted); }
+    .coverflow-controls { display: flex; align-items: center; gap: 8px; }
+    .coverflow-btn { display: inline-grid; width: 34px; height: 34px; padding: 0; place-items: center; border: 1px solid rgba(25,26,25,.2); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+    .coverflow-btn:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .coverflow-btn svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    body.after-hours .coverflow-btn { border-color: rgba(243,240,232,.24); color: var(--ink); }
+    .coverflow-stage { position: relative; height: clamp(250px, 30vw, 340px); perspective: 1200px; display: grid; place-items: center; user-select: none; touch-action: pan-y; }
+    .coverflow-card { position: absolute; width: clamp(240px, 28vw, 360px); padding: 10px 10px 14px; background: #fffdf8; border: 1px solid rgba(25,26,25,.12); box-shadow: 0 26px 54px rgba(25,26,25,.18); transform-style: preserve-3d; transition: transform .52s cubic-bezier(.22,.82,.26,1), opacity .42s ease, box-shadow .4s ease; cursor: pointer; }
+    .coverflow-card img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; pointer-events: none; }
+    .coverflow-card-label { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 9px; font-size: 9px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+    .coverflow-card-title { display: block; margin-top: 4px; font: 400 17px/1.15 var(--serif); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .coverflow-card.is-active { box-shadow: 0 36px 72px rgba(25,26,25,.28), 0 0 0 2px var(--blue); }
+    .coverflow-caption { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+    .coverflow-caption p { margin: 0; color: var(--ink-soft); font-size: 12px; max-width: 560px; }
+    .coverflow-open-btn { padding: 8px 14px; border: 1px solid var(--blue); background: var(--blue); color: #fff; cursor: pointer; font-size: 9px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; transition: background .2s; }
+    .coverflow-open-btn:hover { background: var(--blue-dark); }
+
+    /* 3D Gallery Card Glare & Scroll Reveal */
+    .work-card { perspective: 950px; transition: opacity .55s ease, transform .55s cubic-bezier(.22,.8,.28,1); }
+    .work-card.reveal-pending { opacity: 0; transform: translateY(28px) rotateX(10deg); }
+    .work-art-button { position: relative; transform-style: preserve-3d; }
+    .work-art-button::after { content: ""; position: absolute; inset: 0 0 12px; pointer-events: none; background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 35%), rgba(255,255,255,.32), transparent 58%); opacity: 0; transition: opacity .25s ease; mix-blend-mode: screen; }
+    .work-art-button:hover::after { opacity: 1; }
+
+    /* 3D Remix Ingredient Stage */
+    .remix-3d-stage { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; margin-bottom: 18px; perspective: 1000px; }
+    .remix-ing-card { padding: 8px 8px 10px; background: rgba(255,253,248,.07); border: 1px solid rgba(243,240,232,.2); transition: transform .42s cubic-bezier(.22,.82,.26,1), box-shadow .3s ease; }
+    .remix-ing-card img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+    .remix-ing-card.left { transform: rotateY(12deg); }
+    .remix-ing-card.right { transform: rotateY(-12deg); }
+    .remix-ing-card:hover { transform: rotateY(0deg) translateZ(18px); border-color: rgba(80,102,245,.8); }
+    .remix-3d-stage.is-mixing .remix-ing-card.left { transform: translateX(26px) rotateY(22deg) scale(.92); }
+    .remix-3d-stage.is-mixing .remix-ing-card.right { transform: translateX(-26px) rotateY(-22deg) scale(.92); }
+    .remix-ing-spark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: var(--blue); color: #fff; font-size: 16px; box-shadow: 0 0 28px rgba(80,102,245,.65); transition: transform .42s ease; }
+    .remix-3d-stage.is-mixing .remix-ing-spark { transform: rotate(180deg) scale(1.25); background: var(--coral); }
+    .remix-ing-label { display: block; margin-top: 6px; font-size: 9px; color: #c7c5bb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     @media (prefers-reduced-motion: reduce) {
-      .work-card, .work-card-body, .read-more { transition: none !important; }
+      .hero-sticker { animation: none; }
+      .hero-stage-3d, .coverflow-card, .work-card, .remix-ing-card, .remix-ing-spark { transition: none !important; transform: none !important; }
+      .work-card.reveal-pending { opacity: 1; }
     }
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to the gallery</a>
   <header class="site-header">
     <div class="header-inner">
@@ -600,6 +680,7 @@
         <a href="#offer">Offer an idea</a>
       </nav>
       <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle after-hours dark gallery mode" title="Lights on / After-hours mode"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.9A5.6 5.6 0 0 1 6.1 2.8a5.6 5.6 0 1 0 7.1 7.1Z"/></svg></button>
         <button class="shelf-button" type="button" data-open-shelf>My idea shelf <span class="shelf-count" id="shelfCount">0</span></button>
         <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button>
       </div>
@@ -613,17 +694,19 @@
         <span>14 Exhibits · 91 Remix Editions</span>
       </div>
       <div class="hero-stage">
-        <div class="hero-side-card hero-side-left" aria-hidden="true">
-          <img src="assets/images/future-memories.webp" width="1200" height="800" alt="">
+        <div class="hero-stage-3d" id="heroStage3d">
+          <div class="hero-side-card hero-side-left" aria-hidden="true">
+            <img src="assets/images/future-memories.webp" width="1200" height="800" alt="">
+          </div>
+          <div class="hero-mega-word" aria-hidden="true">ALMOST<span class="dot">.</span></div>
+          <div class="hero-center-frame" id="heroCenterFrame">
+            <img src="assets/images/hero-gallery.webp" width="2496" height="1664" fetchpriority="high" alt="A miniature after-hours gallery diorama with a cobalt portal opening into an impossible garden">
+          </div>
+          <div class="hero-side-card hero-side-right" aria-hidden="true">
+            <img src="assets/images/weather-unsent-letters.webp" width="1200" height="800" alt="">
+          </div>
+          <div class="hero-sticker" aria-hidden="true"><span class="spark">✳</span><span>Fresh<br>Ideas</span></div>
         </div>
-        <div class="hero-mega-word" aria-hidden="true">ALMOST<span class="dot">.</span></div>
-        <div class="hero-center-frame">
-          <img src="assets/images/hero-gallery.webp" width="2496" height="1664" fetchpriority="high" alt="A miniature after-hours gallery diorama with a cobalt portal opening into an impossible garden">
-        </div>
-        <div class="hero-side-card hero-side-right" aria-hidden="true">
-          <img src="assets/images/weather-unsent-letters.webp" width="1200" height="800" alt="">
-        </div>
-        <div class="hero-sticker" aria-hidden="true"><span class="spark">✳</span><span>Fresh<br>Ideas</span></div>
       </div>
       <div class="hero-bottom-bar">
         <h1 id="heroTitle">Ideas with <em>afterlives.</em></h1>
@@ -645,7 +728,21 @@
       <div class="section-topline"><span class="section-index">01 / The opening collection</span><span class="micro">Fourteen starting points · many possible endings</span></div>
       <div class="section-heading">
         <h2 id="galleryTitle">Take your time.<br><em>Enter another world.</em></h2>
-        <p class="heading-aside">Each framed work opens into a small world of its own. Read the idea’s story, meet its creator, and take a closer look.</p>
+        <p class="heading-aside">Each framed work opens into a small world of its own. Spin the 3D spotlight below, or browse every exhibit on the wall.</p>
+      </div>
+      <div class="coverflow-section" aria-label="Interactive 3D exhibit spotlight">
+        <div class="coverflow-head">
+          <span class="micro" id="coverflowMeta">3D Room · 01 / 14</span>
+          <div class="coverflow-controls">
+            <button class="coverflow-btn" id="cfPrev" type="button" aria-label="Previous spotlight exhibit"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 8h-9"/><path d="M7 4.5 3.5 8 7 11.5"/></svg></button>
+            <button class="coverflow-btn" id="cfNext" type="button" aria-label="Next spotlight exhibit"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/><path d="M9 4.5 12.5 8 9 11.5"/></svg></button>
+          </div>
+        </div>
+        <div class="coverflow-stage" id="coverflowStage"></div>
+        <div class="coverflow-caption">
+          <p id="coverflowIdea"></p>
+          <button class="coverflow-open-btn" id="cfOpen" type="button">Inspect exhibit ↗</button>
+        </div>
       </div>
       <div class="controls">
         <div class="filter-row" role="group" aria-label="Filter ideas by category">
@@ -708,6 +805,11 @@
             <p class="remix-intro">Pick any two exhibits and let the gallery play matchmaker. The result is a creative prompt—not an AI oracle, just a small nudge toward a brand-new possibility.</p>
           </div>
           <div class="remix-machine">
+            <div class="remix-3d-stage" id="remix3dStage" aria-hidden="true">
+              <div class="remix-ing-card left"><img id="remixImgA" alt=""><span class="remix-ing-label" id="remixLabelA"></span></div>
+              <div class="remix-ing-spark">✳</div>
+              <div class="remix-ing-card right"><img id="remixImgB" alt=""><span class="remix-ing-label" id="remixLabelB"></span></div>
+            </div>
             <div class="ingredient-row">
               <div class="ingredient"><label for="ideaOne">Ingredient A</label><select id="ideaOne" aria-label="First idea"></select></div>
               <div class="plus-sign" aria-hidden="true">+</div>
@@ -1300,8 +1402,10 @@
           const rect = surface.getBoundingClientRect();
           const x = (event.clientX - rect.left) / rect.width - .5;
           const y = (event.clientY - rect.top) / rect.height - .5;
-          surface.style.setProperty("--tilt-x", `${(-y * 7).toFixed(2)}deg`);
-          surface.style.setProperty("--tilt-y", `${(x * 9).toFixed(2)}deg`);
+          surface.style.setProperty("--tilt-x", `${(-y * 9).toFixed(2)}deg`);
+          surface.style.setProperty("--tilt-y", `${(x * 11).toFixed(2)}deg`);
+          surface.style.setProperty("--glare-x", `${((x + .5) * 100).toFixed(1)}%`);
+          surface.style.setProperty("--glare-y", `${((y + .5) * 100).toFixed(1)}%`);
         }, { passive: true });
         document.addEventListener("pointerout", event => {
           const surface = event.target instanceof Element ? event.target.closest(".hero-art-frame, .work-art-button") : null;
@@ -1310,6 +1414,166 @@
             if (tiltedSurface === surface) tiltedSurface = null;
           }
         }, true);
+      }
+
+      /* === 3D Interactive Features === */
+      // 1. Scroll progress bar
+      const scrollBar = $("#scrollProgress");
+      if (scrollBar) {
+        window.addEventListener("scroll", () => {
+          const h = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+          scrollBar.style.width = `${pct.toFixed(1)}%`;
+        }, { passive: true });
+      }
+
+      // 2. After-hours dark gallery mode
+      const THEME_KEY = "museum-almost-theme-v1";
+      const SUN_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg>';
+      const MOON_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.9A5.6 5.6 0 0 1 6.1 2.8a5.6 5.6 0 1 0 7.1 7.1Z"/></svg>';
+      const themeBtn = $("#themeToggle");
+      function applyTheme(dark) {
+        document.body.classList.toggle("after-hours", dark);
+        if (themeBtn) {
+          themeBtn.innerHTML = dark ? SUN_ICON : MOON_ICON;
+          themeBtn.setAttribute("aria-label", dark ? "Switch to daylight gallery mode" : "Switch to after-hours dark gallery mode");
+        }
+      }
+      try { applyTheme(localStorage.getItem(THEME_KEY) === "dark"); } catch {}
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const next = !document.body.classList.contains("after-hours");
+          applyTheme(next);
+          try { localStorage.setItem(THEME_KEY, next ? "dark" : "light"); } catch {}
+        });
+      }
+
+      // 3. Interactive 3D Hero Stage parallax + glare
+      const heroStage = $("#heroStage3d"), heroFrame = $("#heroCenterFrame");
+      if (heroStage && window.matchMedia("(hover: hover) and (pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const heroSection = $(".hero-stage-section");
+        if (heroSection) {
+          heroSection.addEventListener("pointermove", event => {
+            const r = heroSection.getBoundingClientRect();
+            const nx = (event.clientX - r.left) / r.width - 0.5;
+            const ny = (event.clientY - r.top) / r.height - 0.5;
+            heroStage.style.setProperty("--hero-rx", `${(-ny * 9).toFixed(2)}deg`);
+            heroStage.style.setProperty("--hero-ry", `${(nx * 11).toFixed(2)}deg`);
+            if (heroFrame) {
+              heroFrame.style.setProperty("--glare-x", `${((nx + 0.5) * 100).toFixed(1)}%`);
+              heroFrame.style.setProperty("--glare-y", `${((ny + 0.5) * 100).toFixed(1)}%`);
+            }
+          }, { passive: true });
+          heroSection.addEventListener("pointerleave", () => {
+            heroStage.style.setProperty("--hero-rx", "0deg");
+            heroStage.style.setProperty("--hero-ry", "0deg");
+          });
+        }
+      }
+
+      // 4. Interactive 3D Coverflow Spotlight
+      let cfIndex = 0;
+      const cfStage = $("#coverflowStage"), cfMeta = $("#coverflowMeta"), cfIdea = $("#coverflowIdea"), cfOpen = $("#cfOpen");
+      function renderCoverflow() {
+        if (!cfStage) return;
+        const works = allWorks();
+        if (!works.length) return;
+        cfIndex = ((cfIndex % works.length) + works.length) % works.length;
+        const total = works.length;
+        cfStage.innerHTML = works.map((w, i) => {
+          let offset = i - cfIndex;
+          if (offset > total / 2) offset -= total;
+          if (offset < -total / 2) offset += total;
+          const abs = Math.abs(offset);
+          if (abs > 2) return "";
+          const tx = offset * 245;
+          const tz = -abs * 115;
+          const ry = -offset * 34;
+          const sc = 1 - abs * 0.1;
+          const op = abs === 0 ? 1 : (abs === 1 ? 0.78 : 0.42);
+          const z = 10 - abs;
+          const img = w.image || (Array.isArray(w.remixImages) ? w.remixImages[0] : "");
+          const media = img ? `<img src="${esc(img)}" width="1200" height="800" loading="eager" alt="${esc(w.title)}">` : `<div style="aspect-ratio:3/2;overflow:hidden">${artSvg(w)}</div>`;
+          return `<div class="coverflow-card${abs === 0 ? " is-active" : ""}" data-cf-idx="${i}" style="transform:translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) scale(${sc});opacity:${op};z-index:${z}">${media}<span class="coverflow-card-label"><span>${String(i + 1).padStart(2, "0")} · ${esc(categoryName(w.category))}</span><span>${abs === 0 ? "Spotlight" : "Focus"}</span></span><span class="coverflow-card-title">${esc(w.title)}</span></div>`;
+        }).join("");
+        const current = works[cfIndex];
+        if (cfMeta) cfMeta.textContent = `3D Room · ${String(cfIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+        if (cfIdea) cfIdea.textContent = ideaFor(current);
+      }
+      renderCoverflow();
+      if ($("#cfPrev")) $("#cfPrev").addEventListener("click", () => { cfIndex -= 1; renderCoverflow(); });
+      if ($("#cfNext")) $("#cfNext").addEventListener("click", () => { cfIndex += 1; renderCoverflow(); });
+      if (cfOpen) cfOpen.addEventListener("click", () => { const w = allWorks()[cfIndex]; if (w) showDetail(w.id); });
+      if (cfStage) {
+        cfStage.addEventListener("click", event => {
+          const card = event.target.closest("[data-cf-idx]");
+          if (!card) return;
+          const idx = Number(card.dataset.cfIdx);
+          if (idx === cfIndex) { const w = allWorks()[cfIndex]; if (w) showDetail(w.id); }
+          else { cfIndex = idx; renderCoverflow(); }
+        });
+        let dragStartX = null;
+        cfStage.addEventListener("pointerdown", e => { dragStartX = e.clientX; });
+        cfStage.addEventListener("pointerup", e => {
+          if (dragStartX === null) return;
+          const dx = e.clientX - dragStartX;
+          dragStartX = null;
+          if (Math.abs(dx) > 40) { cfIndex += dx < 0 ? 1 : -1; renderCoverflow(); }
+        });
+      }
+
+      // 5. 3D Remix Ingredient Stage sync + collision animation
+      const remixStage = $("#remix3dStage");
+      function syncRemixStage() {
+        const a = getWork($("#ideaOne")?.value), b = getWork($("#ideaTwo")?.value);
+        const imgA = $("#remixImgA"), imgB = $("#remixImgB");
+        const lblA = $("#remixLabelA"), lblB = $("#remixLabelB");
+        if (a && imgA) {
+          const srcA = a.image || (Array.isArray(a.remixImages) ? a.remixImages[0] : "");
+          if (srcA) imgA.src = srcA;
+          if (lblA) lblA.textContent = a.title;
+        }
+        if (b && imgB) {
+          const srcB = b.image || (Array.isArray(b.remixImages) ? b.remixImages[0] : "");
+          if (srcB) imgB.src = srcB;
+          if (lblB) lblB.textContent = b.title;
+        }
+      }
+      syncRemixStage();
+      if ($("#ideaOne")) $("#ideaOne").addEventListener("change", syncRemixStage);
+      if ($("#ideaTwo")) $("#ideaTwo").addEventListener("change", syncRemixStage);
+      if ($("#remixButton") && remixStage) {
+        $("#remixButton").addEventListener("click", () => {
+          remixStage.classList.add("is-mixing");
+          setTimeout(() => remixStage.classList.remove("is-mixing"), 520);
+        });
+      }
+
+      // 6. Subtle 3D scroll-reveal on gallery cards
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove("reveal-pending");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: "40px 0px" });
+        const observeCards = () => {
+          $$(".work-card").forEach(card => {
+            if (!card.dataset.observed) {
+              card.dataset.observed = "1";
+              const r = card.getBoundingClientRect();
+              if (r.top > window.innerHeight * 0.96) card.classList.add("reveal-pending");
+              observer.observe(card);
+            }
+          });
+        };
+        observeCards();
+        const gridEl = $("#workGrid");
+        if (gridEl && "MutationObserver" in window) {
+          new MutationObserver(observeCards).observe(gridEl, { childList: true });
+        }
       }
     })();
   </script>
