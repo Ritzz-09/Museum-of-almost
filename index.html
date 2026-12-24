@@ -308,9 +308,9 @@
     .toast strong { color: #f69b7f; }
     .noscript { margin: 18px auto; padding: 16px; max-width: 800px; border: 1px solid var(--rule); font-size: 12px; }
     .hero-watermark { display: none; }
-    .hero-stage-section { position: relative; padding: clamp(24px, 3.5vw, 44px) 0 clamp(44px, 6vw, 72px); overflow: hidden; }
+    .hero-stage-section { position: relative; padding: clamp(16px, 2.5vw, 30px) 0 clamp(88px, 9vw, 118px); overflow: hidden; }
     .hero-meta-strip { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-    .hero-stage { position: relative; display: grid; place-items: center; min-height: clamp(320px, 44vw, 520px); max-width: 1440px; margin: clamp(10px, 2vw, 22px) auto 0; padding: 0 var(--pad); }
+    .hero-stage { position: relative; display: grid; place-items: center; min-height: clamp(290px, 38vw, 440px); max-width: 1440px; margin: clamp(8px, 1.5vw, 18px) auto 0; padding: 0 var(--pad); }
     .hero-mega-word { position: relative; z-index: 1; margin: 0; font: 700 clamp(92px, 19.5vw, 285px)/.8 var(--serif); letter-spacing: -.055em; color: var(--blue); text-align: center; white-space: nowrap; user-select: none; }
     .hero-mega-word .dot { color: var(--coral); }
     .hero-center-frame { position: absolute; z-index: 3; width: clamp(250px, 34vw, 460px); padding: 12px 12px 18px; background: #fffdf8; border: 1px solid rgba(25,26,25,.12); box-shadow: 0 34px 70px rgba(25,26,25,.24), 0 10px 0 -4px #ded8c9; transform: rotate(-1.6deg); transition: transform .38s cubic-bezier(.2,.75,.25,1); }
@@ -609,7 +609,7 @@
 
     /* True 3D Hero Stage */
     .hero-stage { perspective: 1400px; transform-style: preserve-3d; }
-    .hero-stage-3d { position: relative; display: grid; place-items: center; width: 100%; min-height: clamp(320px, 44vw, 520px); transform-style: preserve-3d; transform: rotateX(var(--hero-rx, 0deg)) rotateY(var(--hero-ry, 0deg)); transition: transform .22s ease-out; }
+    .hero-stage-3d { position: relative; display: grid; place-items: center; width: 100%; min-height: clamp(290px, 38vw, 440px); transform-style: preserve-3d; transform: rotateX(var(--hero-rx, 0deg)) rotateY(var(--hero-ry, 0deg)); transition: transform .22s ease-out; }
     .hero-mega-word { transform: translateZ(-40px); }
     .hero-side-left { transform: translateY(-50%) rotate(-9deg) translateZ(26px); }
     .hero-side-right { transform: translateY(-50%) rotate(8deg) translateZ(26px); }
@@ -669,15 +669,68 @@
     .offer-card { position: relative; overflow: hidden; border: 1px solid rgba(80,102,245,.18); box-shadow: 0 28px 64px rgba(25,26,25,.09); }
     .offer-card::after { content: "✳"; position: absolute; right: 26px; top: -28px; font-size: 160px; color: rgba(80,102,245,.08); pointer-events: none; line-height: 1; }
     .offer-card > * { position: relative; z-index: 1; }
+    /* === Out-of-This-World Museum Experience === */
+    /* 1. Cursor Gallery Spotlight */
+    .cursor-spotlight { position: fixed; z-index: 4; inset: 0; pointer-events: none; background: radial-gradient(520px circle at var(--spot-x, 50vw) var(--spot-y, 35vh), rgba(80,102,245,.075), transparent 60%); transition: background .15s ease; }
+    body.after-hours .cursor-spotlight { background: radial-gradient(540px circle at var(--spot-x, 50vw) var(--spot-y, 35vh), rgba(110,130,255,.16), rgba(232,138,104,.06) 35%, transparent 62%); }
+
+    /* 2. Floating Bottom Room Dock */
+    .room-dock { position: fixed; z-index: 36; left: 50%; bottom: 22px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 4px; padding: 6px; border: 1px solid rgba(25,26,25,.14); border-radius: 999px; background: rgba(255,253,248,.88); box-shadow: 0 14px 38px rgba(25,26,25,.14); backdrop-filter: blur(14px); }
+    body.after-hours .room-dock { background: rgba(22,25,36,.86); border-color: rgba(243,240,232,.14); box-shadow: 0 16px 42px rgba(0,0,0,.48); }
+    .room-dock a { padding: 7px 13px; border-radius: 999px; color: var(--ink-soft); font-size: 9px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; white-space: nowrap; transition: background .2s ease, color .2s ease; }
+    .room-dock a:hover { color: var(--ink); background: rgba(80,102,245,.1); }
+    .room-dock a.is-current { background: var(--blue); color: #fff; }
+    @media (max-width: 780px) { .room-dock { display: none; } }
+
+    /* 3. Cinematic Curtain Intro (quick, non-blocking, auto-clears) */
+    .museum-curtain { position: fixed; z-index: 90; inset: 0; display: grid; place-items: center; align-content: center; gap: 18px; background: #11131a; color: #f3f0e8; cursor: pointer; transition: opacity .75s cubic-bezier(.22,1,.36,1), transform .85s cubic-bezier(.22,1,.36,1), visibility .75s; }
+    .museum-curtain.is-done { opacity: 0; transform: translateY(-100%); visibility: hidden; pointer-events: none; }
+    .museum-curtain-logo { width: 58px; height: 58px; animation: curtain-pulse 1.4s ease-in-out infinite; }
+    @keyframes curtain-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    .museum-curtain-title { margin: 0; font: 400 clamp(28px, 4.4vw, 52px)/1 var(--serif); letter-spacing: -.04em; text-align: center; }
+    .museum-curtain-title em { color: #7e90ff; }
+    .museum-curtain-sub { font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #9c9ea9; }
+
+    /* 4. Header Search Palette Trigger & Sound Toggle */
+    .icon-pill-btn { display: inline-grid; width: 34px; height: 34px; padding: 0; place-items: center; border: 1px solid rgba(25,26,25,.2); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+    .icon-pill-btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .icon-pill-btn[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .icon-pill-btn svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    body.after-hours .icon-pill-btn { border-color: rgba(243,240,232,.24); color: var(--ink); }
+    body.after-hours .icon-pill-btn:hover { background: #f3f0e8; border-color: #f3f0e8; color: #11131a; }
+
+    /* 5. Command Palette Dialog (Cmd/Ctrl+K) */
+    #cmdDialog { width: min(560px, calc(100% - 28px)); padding: 0; border-radius: 14px; overflow: hidden; }
+    .cmd-input-wrap { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--rule); }
+    .cmd-input-wrap svg { width: 16px; height: 16px; stroke: var(--muted); stroke-width: 1.8; fill: none; flex: 0 0 auto; }
+    .cmd-input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font: 400 15px var(--sans); }
+    .cmd-list { max-height: 360px; overflow: auto; padding: 8px; display: grid; gap: 4px; }
+    .cmd-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); text-align: left; cursor: pointer; font-size: 13px; transition: background .14s ease; }
+    .cmd-item:hover, .cmd-item:focus-visible { background: rgba(80,102,245,.12); outline: none; }
+    .cmd-item small { color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; white-space: nowrap; }
+    .cmd-foot { display: flex; justify-content: space-between; padding: 9px 16px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 9px; letter-spacing: .06em; text-transform: uppercase; }
+
+    /* 6. Magnetic Gallery Card Elevation */
+    .work-card:hover .work-art-button { box-shadow: 0 28px 54px rgba(25,26,25,.18); }
+    body.after-hours .work-card:hover .work-art-button { box-shadow: 0 28px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(80,102,245,.45); }
+
     @media (max-width: 680px) { .manifesto-stats { grid-template-columns: 1fr; gap: 10px; } }
     @media (prefers-reduced-motion: reduce) {
-      .hero-sticker { animation: none; }
+      .museum-curtain { display: none !important; }
+      .cursor-spotlight { display: none !important; }
+      .hero-sticker, .museum-curtain-logo { animation: none; }
       .hero-stage-3d, .coverflow-card, .work-card, .remix-ing-card, .remix-ing-spark, .stat-tile { transition: none !important; transform: none !important; }
       .work-card.reveal-pending { opacity: 1; }
     }
   </style>
 </head>
 <body>
+  <div class="museum-curtain" id="museumCurtain" role="presentation" title="Click to enter immediately">
+    <svg class="museum-curtain-logo" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M22.5 6.5H8a1.5 1.5 0 0 0-1.5 1.5v24A1.5 1.5 0 0 0 8 33.5h24a1.5 1.5 0 0 0 1.5-1.5V17.5" stroke="#f3f0e8" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/><path d="M18.5 11.5H11.5v17h17v-7" stroke="#f3f0e8" stroke-width="1" stroke-linecap="square" opacity="0.3"/><path d="M30.5 3.2c.45 4.4 1.9 5.85 6.3 6.3-4.4.45-5.85 1.9-6.3 6.3-.45-4.4-1.9-5.85-6.3-6.3 4.4-.45 5.85-1.9 6.3-6.3Z" fill="#5066F5"/><circle cx="15.5" cy="24.5" r="2.1" fill="#e88a68"/></svg>
+    <p class="museum-curtain-title">The Museum <em>of Almost</em></p>
+    <span class="museum-curtain-sub">Entering Issue No. 01</span>
+  </div>
+  <div class="cursor-spotlight" aria-hidden="true"></div>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to the gallery</a>
   <header class="site-header">
@@ -692,6 +745,8 @@
         <a href="#offer">Offer an idea</a>
       </nav>
       <div class="header-actions">
+        <button class="icon-pill-btn" id="cmdOpenBtn" type="button" aria-label="Open quick index (Ctrl+K)" title="Quick index (Ctrl+K)"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg></button>
+        <button class="icon-pill-btn" id="soundToggle" type="button" aria-pressed="false" aria-label="Enable gentle museum chime audio" title="Ambient chime (off)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3 4.5 6H2v4h2.5L8 13V3Z"/><path d="m11 6 3 4M14 6l-3 4"/></svg></button>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle after-hours dark gallery mode" title="Lights on / After-hours mode"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.9A5.6 5.6 0 0 1 6.1 2.8a5.6 5.6 0 1 0 7.1 7.1Z"/></svg></button>
         <button class="shelf-button" type="button" data-open-shelf>My idea shelf <span class="shelf-count" id="shelfCount">0</span></button>
         <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button>
@@ -924,6 +979,20 @@
     <div class="shelf-wrap"><h2 id="shelfTitle">Your idea shelf</h2><p>These are demo saves in this browser only. Nothing was bought, and all idea rights stay with their creators.</p><div id="shelfRemixBar"></div><div class="shelf-list" id="shelfList"></div><div class="shelf-backup"><span>Saved locally in this browser only.</span><div class="shelf-backup-actions"><button class="shelf-backup-btn" id="exportMuseumBtn" type="button">Export JSON</button><button class="shelf-backup-btn" id="importMuseumBtn" type="button">Import JSON</button><input id="importMuseumInput" type="file" accept="application/json,.json" hidden></div></div></div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <nav class="room-dock" aria-label="Quick room switcher">
+    <a href="#top" data-room="top" class="is-current">Entrance</a>
+    <a href="#gallery" data-room="gallery">3D Room</a>
+    <a href="#remix" data-room="remix">Remix Lab</a>
+    <a href="#offer" data-room="offer">Offer</a>
+  </nav>
+  <dialog id="cmdDialog" aria-label="Museum quick index">
+    <div class="cmd-input-wrap">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+      <input class="cmd-input" id="cmdInput" type="search" placeholder="Jump to any exhibit, remix, or action..." autocomplete="off">
+    </div>
+    <div class="cmd-list" id="cmdList"></div>
+    <div class="cmd-foot"><span>Type to filter</span><span>Esc to close</span></div>
+  </dialog>
   <button class="surprise-pill" id="surpriseBtn" type="button" aria-label="Open a random exhibit"><span class="spark" aria-hidden="true">✳</span> Surprise me</button>
   <button class="shelf-float-pill" type="button" data-open-shelf aria-label="Open my idea shelf">My idea shelf <span class="count-badge" id="shelfFloatCount">0</span></button>
 
@@ -1634,6 +1703,126 @@
       // Keep exhibit stat synced with custom/remixed additions
       const statEx = $("#statExhibits");
       if (statEx) statEx.textContent = String(allWorks().length);
+
+      /* === Out-of-This-World Interactions === */
+      // 8. Cinematic curtain intro (auto-lifts after 950ms or instant click)
+      const curtain = $("#museumCurtain");
+      if (curtain) {
+        let seen = false;
+        try { seen = sessionStorage.getItem("museum-curtain-seen") === "1"; } catch {}
+        const lift = () => {
+          curtain.classList.add("is-done");
+          try { sessionStorage.setItem("museum-curtain-seen", "1"); } catch {}
+        };
+        if (seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) lift();
+        else {
+          curtain.addEventListener("click", lift, { once: true });
+          setTimeout(lift, 1050);
+        }
+      }
+
+      // 9. Cursor spotlight tracking
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        document.addEventListener("pointermove", e => {
+          document.documentElement.style.setProperty("--spot-x", `${e.clientX}px`);
+          document.documentElement.style.setProperty("--spot-y", `${e.clientY}px`);
+        }, { passive: true });
+      }
+
+      // 10. Floating bottom room dock scroll spy
+      const dockLinks = $$(".room-dock a[data-room]");
+      if (dockLinks.length && "IntersectionObserver" in window) {
+        const roomObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              dockLinks.forEach(a => a.classList.toggle("is-current", a.dataset.room === entry.target.id));
+            }
+          });
+        }, { rootMargin: "-35% 0px -55% 0px" });
+        ["top", "gallery", "remix", "offer"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) roomObserver.observe(el);
+        });
+      }
+
+      // 11. Subtle Web Audio chime toggle (off by default)
+      let soundOn = false;
+      let audioCtx = null;
+      const SOUND_OFF = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3 4.5 6H2v4h2.5L8 13V3Z"/><path d="m11 6 3 4M14 6l-3 4"/></svg>';
+      const SOUND_ON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3 4.5 6H2v4h2.5L8 13V3Z"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5"/><path d="M13 3.5a6.2 6.2 0 0 1 0 9"/></svg>';
+      function playChime(freq = 528, dur = 0.22) {
+        if (!soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.045, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(); osc.stop(audioCtx.currentTime + dur);
+        } catch {}
+      }
+      const soundBtn = $("#soundToggle");
+      if (soundBtn) {
+        soundBtn.addEventListener("click", () => {
+          soundOn = !soundOn;
+          soundBtn.setAttribute("aria-pressed", String(soundOn));
+          soundBtn.setAttribute("title", soundOn ? "Ambient chime (on)" : "Ambient chime (off)");
+          soundBtn.innerHTML = soundOn ? SOUND_ON : SOUND_OFF;
+          if (soundOn) playChime(587, 0.28);
+        });
+      }
+      if ($("#cfPrev")) $("#cfPrev").addEventListener("click", () => playChime(440, 0.16));
+      if ($("#cfNext")) $("#cfNext").addEventListener("click", () => playChime(494, 0.16));
+      if ($("#remixButton")) $("#remixButton").addEventListener("click", () => playChime(659, 0.34));
+      if ($("#surpriseBtn")) $("#surpriseBtn").addEventListener("click", () => playChime(523, 0.26));
+
+      // 12. Quick Index Command Palette (Ctrl+K / Cmd+K)
+      const cmdDialog = $("#cmdDialog"), cmdInput = $("#cmdInput"), cmdList = $("#cmdList");
+      function renderCmdList(query = "") {
+        if (!cmdList) return;
+        const q = query.trim().toLowerCase();
+        const actions = [
+          { label: "Open a random exhibit", tag: "Surprise", run: () => $("#surpriseBtn")?.click() },
+          { label: "Toggle After-Hours dark gallery", tag: "Lighting", run: () => $("#themeToggle")?.click() },
+          { label: "Open My idea shelf", tag: "Shelf", run: () => { renderShelf(); openDialog("#shelfDialog"); } },
+          { label: "Jump to Remix Lab", tag: "Room", run: () => $("#remix")?.scrollIntoView({ behavior: "smooth" }) },
+          { label: "Offer your own idea", tag: "Create", run: () => openDialog("#submitDialog") }
+        ];
+        const exhibits = allWorks().map(w => ({ label: w.title, tag: categoryName(w.category), run: () => showDetail(w.id) }));
+        const items = [...actions, ...exhibits].filter(it => !q || `${it.label} ${it.tag}`.toLowerCase().includes(q)).slice(0, 14);
+        cmdList.innerHTML = items.length
+          ? items.map((it, idx) => `<button class="cmd-item" type="button" data-cmd-idx="${idx}"><span>${esc(it.label)}</span><small>${esc(it.tag)}</small></button>`).join("")
+          : `<div style="padding:18px;text-align:center;color:var(--muted);font-size:12px">No exhibits or actions match “${esc(query)}”.</div>`;
+        cmdList._items = items;
+      }
+      function openCmd() {
+        if (!cmdDialog) return;
+        cmdInput.value = "";
+        renderCmdList("");
+        openDialog("#cmdDialog");
+        setTimeout(() => cmdInput.focus(), 40);
+      }
+      if ($("#cmdOpenBtn")) $("#cmdOpenBtn").addEventListener("click", openCmd);
+      if (cmdInput) cmdInput.addEventListener("input", () => renderCmdList(cmdInput.value));
+      if (cmdList) {
+        cmdList.addEventListener("click", e => {
+          const btn = e.target.closest("[data-cmd-idx]");
+          if (!btn || !cmdList._items) return;
+          const item = cmdList._items[Number(btn.dataset.cmdIdx)];
+          cmdDialog.close();
+          if (item) item.run();
+        });
+      }
+      document.addEventListener("keydown", e => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          if (cmdDialog.open) cmdDialog.close();
+          else openCmd();
+        }
+      });
     })();
   </script>
 </body>
