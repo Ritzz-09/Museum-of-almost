@@ -5,13 +5,15 @@
 
   <p>
     <a href="https://museum-of-almost-gallery.embarko.app"><img src="https://img.shields.io/badge/Live%20Site-museum--of--almost--gallery-5066F5?style=flat-square" alt="Live Site" /></a>
-    <img src="https://img.shields.io/badge/Exhibits-14-191a19?style=flat-square" alt="14 Exhibits" />
-    <img src="https://img.shields.io/badge/Remix%20Editions-91-e88a68?style=flat-square" alt="91 Remix Editions" />
+    <img src="https://img.shields.io/badge/Exhibits-20-191a19?style=flat-square" alt="20 Exhibits" />
+    <img src="https://img.shields.io/badge/Remix%20Pairs-190-e88a68?style=flat-square" alt="190 Remix Pairs" />
     <img src="https://img.shields.io/badge/Dependencies-Zero-2f6b4f?style=flat-square" alt="Zero Dependencies" />
   </p>
 
   <p>
     <a href="https://museum-of-almost-gallery.embarko.app"><strong>Visit the Live Museum ↗</strong></a>
+    &nbsp;·&nbsp;
+    <a href="#demo-video">Demo Video</a>
     &nbsp;·&nbsp;
     <a href="#the-idea-behind-it">The Idea</a>
     &nbsp;·&nbsp;
@@ -30,6 +32,20 @@
     <img src="share-card.png" alt="The Museum of Almost preview card" width="100%" />
   </a>
 </p>
+
+---
+
+## Demo Video
+
+<p align="center">
+  <a href="docs/demo/embarko-demo.mp4">
+    <img src="docs/screenshots/hero.png" alt="Watch The Museum of Almost demo video" width="100%" />
+  </a>
+  <br />
+  <a href="docs/demo/embarko-demo.mp4"><strong>▶ Watch the full walkthrough (docs/demo/embarko-demo.mp4) ↗</strong></a>
+</p>
+
+<sub>Full screen recording of the 3D curtains opening, open-sky WebGL 3D Atrium, 20 miniature dioramas across Light & Dark modes, 3D Room, and Remix Lab.</sub>
 
 ---
 
